@@ -5,15 +5,8 @@ struct RecordNowButton: View {
     @Environment(MeetingsController.self) private var controller
 
     var body: some View {
-        if controller.session.isRecording {
-            Button(action: controller.stopRecording) {
-                Label("Stop recording", systemImage: "stop.fill")
-                    .labelStyle(.titleAndIcon)
-                    .padding(.horizontal, 10)
-            }
-            .foregroundStyle(MeetingsStyle.recording)
-                .help("Stop recording the meeting")
-        } else {
+        // While recording, the control beside the chat bar stops it; one stop is enough.
+        if !controller.session.isRecording {
             Button(action: recordNow) {
                 Label("Record now", systemImage: "plus")
                     .labelStyle(.titleAndIcon)

@@ -10,9 +10,6 @@ struct LiveRecordingControls: View {
             ElapsedTimeText(since: meeting.startedAt)
                 .font(MeetingsStyle.rowDetail)
                 .foregroundStyle(.secondary)
-            Button("Stop", action: controller.stopRecording)
-                .buttonStyle(InkCapsuleButtonStyle())
-                .disabled(controller.session.isStopping)
         }
     }
 }
