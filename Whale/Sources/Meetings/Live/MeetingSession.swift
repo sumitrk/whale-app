@@ -161,9 +161,12 @@ final class MeetingSession {
     private func insert(_ line: TranscriptLine) {
         switch line.track {
         case .microphone:
-            if lines.contains(where: { EchoFilter.isEcho(microphone: line, of: $0) }) { return }
+            let system = lines.filter { $0.track == .system }
+            if system.contains(where: { EchoFilter.isEcho(microphone: line, of: $0) }) { return }
+            if EchoFilter.isResidue(microphone: line, during: system) { return }
         case .system:
-            lines.removeAll { EchoFilter.isEcho(microphone: $0, of: line) }
+            // The call's line often lands after the echo it caused, so check back.
+            lines.removeAll { EchoFilter.isEcho(microphone: $0, of: line) || EchoFilter.isResidue(microphone: $0, during: [line]) }
         }
         let index = lines.firstIndex { $0.start > line.start } ?? lines.endIndex
         lines.insert(line, at: index)

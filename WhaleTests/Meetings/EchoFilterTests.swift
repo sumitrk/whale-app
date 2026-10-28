@@ -18,4 +18,17 @@ final class EchoFilterTests: XCTestCase {
         let later = TranscriptLine(track: .microphone, start: 60, end: 63, text: "Let's ship the new onboarding on Friday.")
         XCTAssertFalse(EchoFilter.isEcho(microphone: later, of: system))
     }
+
+    /// From a real meeting: one-word lines on the microphone while the other side talked.
+    func testAFillerOverTheCallIsResidue() {
+        let residue = TranscriptLine(track: .microphone, start: 11, end: 11.6, text: "Okay.")
+        XCTAssertTrue(EchoFilter.isResidue(microphone: residue, during: [system]))
+    }
+
+    func testTheUserSpeakingInAPauseIsKept() {
+        let answer = TranscriptLine(track: .microphone, start: 14.2, end: 14.8, text: "Yeah.")
+        XCTAssertFalse(EchoFilter.isResidue(microphone: answer, during: [system]))
+        let longer = TranscriptLine(track: .microphone, start: 10.5, end: 13.5, text: "I think we should wait for finance first.")
+        XCTAssertFalse(EchoFilter.isResidue(microphone: longer, during: [system]))
+    }
 }

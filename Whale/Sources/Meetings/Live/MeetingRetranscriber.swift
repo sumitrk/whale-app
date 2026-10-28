@@ -45,7 +45,10 @@ enum MeetingRetranscriber {
             }
         }
         let systemLines = lines.filter { $0.track == .system }
-        lines.removeAll { line in systemLines.contains { EchoFilter.isEcho(microphone: line, of: $0) } }
+        lines.removeAll { line in
+            systemLines.contains { EchoFilter.isEcho(microphone: line, of: $0) }
+                || EchoFilter.isResidue(microphone: line, during: systemLines)
+        }
         store.saveTranscript(MeetingTranscript(lines: lines.sorted { $0.start < $1.start }), for: meetingID)
     }
 }
