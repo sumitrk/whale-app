@@ -9,10 +9,10 @@ struct TranscriptLineView: View {
             if showsSpeaker {
                 HStack(spacing: 8) {
                     Text(line.speakerLabel)
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(line.track == .microphone ? MeetingsStyle.live : .primary)
                     Text(MeetingToolbox.clock(line.start))
-                        .font(.system(size: 13))
+                        .font(.system(size: 12))
                         .foregroundStyle(.tertiary)
                         .monospacedDigit()
                 }

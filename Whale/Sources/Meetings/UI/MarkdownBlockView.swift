@@ -10,11 +10,11 @@ struct MarkdownBlockView: View {
         case .heading:
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 Text("#")
-                    .font(.system(size: 17))
+                    .font(.system(size: 15))
                     .foregroundStyle(.quaternary)
                     .frame(width: 18, alignment: .trailing)
                 Text(Self.inline(block.text))
-                    .font(.system(size: 18, weight: .semibold))
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(MeetingsStyle.ink)
             }
             .padding(.leading, -30)
@@ -26,7 +26,7 @@ struct MarkdownBlockView: View {
             MarkdownListItem(marker: marker, depth: depth, text: Self.inline(block.text))
         case .paragraph:
             Text(Self.inline(block.text))
-                .font(.system(size: 17))
+                .font(.system(size: 15))
                 .foregroundStyle(MeetingsStyle.ink)
                 .lineSpacing(5)
         }

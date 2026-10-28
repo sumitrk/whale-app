@@ -19,7 +19,7 @@ struct ChatInputBar: View {
         HStack(alignment: .center, spacing: 12) {
             TextField("Ask anything", text: $text, axis: .vertical)
                 .textFieldStyle(.plain)
-                .font(.system(size: 18))
+                .font(.system(size: 15))
                 .lineLimit(1...6)
                 .focused($isFocused)
                 .onSubmit(send)
@@ -31,10 +31,10 @@ struct ChatInputBar: View {
                 runRecipe: run
             )
         }
-        .padding(.leading, 26)
+        .padding(.leading, 22)
         .padding(.trailing, 10)
         .padding(.vertical, style == .dock ? 10 : 8)
-        .frame(minHeight: style == .dock ? 62 : 54)
+        .frame(minHeight: style == .dock ? 52 : 46)
         .background(MeetingsStyle.card, in: .capsule)
         .overlay {
             Capsule().strokeBorder(isFocused && style == .panel ? MeetingsStyle.live.opacity(0.5) : MeetingsStyle.hairline, lineWidth: isFocused && style == .panel ? 1.5 : 1)

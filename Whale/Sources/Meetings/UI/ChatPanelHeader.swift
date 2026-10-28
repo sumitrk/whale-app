@@ -19,7 +19,7 @@ struct ChatPanelHeader: View {
                 .labelStyle(.iconOnly)
                 .help("Close chat")
         }
-        .font(.system(size: 16))
+        .font(.system(size: 14))
         .buttonStyle(.borderless)
         .padding(.horizontal, 26)
         .padding(.top, 20)

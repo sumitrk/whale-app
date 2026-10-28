@@ -5,10 +5,10 @@ struct RecipeIcon: View {
     var body: some View {
         RoundedRectangle(cornerRadius: 4)
             .strokeBorder(.secondary, lineWidth: 1.2)
-            .frame(width: 15, height: 15)
+            .frame(width: 13, height: 13)
             .overlay {
                 Text("/")
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: 9, weight: .semibold))
                     .foregroundStyle(.secondary)
             }
             .accessibilityHidden(true)

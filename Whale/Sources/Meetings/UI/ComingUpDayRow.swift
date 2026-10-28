@@ -22,9 +22,9 @@ struct ComingUpDayRow: View {
                         .foregroundStyle(.secondary)
                 }
                 .font(MeetingsStyle.rowDetail)
-                .padding(.top, 8)
+                .padding(.top, 5)
             }
-            .frame(width: 300, alignment: .leading)
+            .frame(width: 240, alignment: .leading)
 
             VStack(alignment: .leading, spacing: 22) {
                 ForEach(day.meetings) { meeting in

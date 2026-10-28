@@ -7,7 +7,7 @@ struct TentativeLineView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(line.track == .microphone ? "Me" : "Them")
-                .font(.system(size: 15, weight: .semibold))
+                .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(.tertiary)
                 .padding(.top, 16)
             Text(line.text)

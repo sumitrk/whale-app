@@ -4,10 +4,10 @@ import SwiftUI
 struct InkCapsuleButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 15, weight: .medium))
+            .font(.system(size: 13, weight: .medium))
             .foregroundStyle(Color(nsColor: .windowBackgroundColor))
-            .padding(.horizontal, 20)
-            .padding(.vertical, 10)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 7)
             .background(Color.primary.opacity(configuration.isPressed ? 0.7 : 0.88), in: .capsule)
             .contentShape(.capsule)
     }

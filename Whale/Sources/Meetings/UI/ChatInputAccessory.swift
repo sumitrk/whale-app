@@ -14,12 +14,12 @@ struct ChatInputAccessory: View {
         if chat.isResponding {
             Button("Stop", systemImage: "stop.circle.fill", action: chat.stop)
                 .labelStyle(.iconOnly)
-                .font(.system(size: 26))
+                .font(.system(size: 22))
                 .buttonStyle(.plain)
         } else if hasText {
             Button("Send", systemImage: "arrow.up.circle.fill", action: send)
                 .labelStyle(.iconOnly)
-                .font(.system(size: 28))
+                .font(.system(size: 24))
                 .foregroundStyle(.primary)
                 .buttonStyle(.plain)
         } else if style == .dock {

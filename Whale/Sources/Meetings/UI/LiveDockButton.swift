@@ -18,7 +18,7 @@ struct LiveDockButton: View {
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.secondary)
             }
-            .frame(width: 66, height: 62)
+            .frame(width: 56, height: 52)
             .background(MeetingsStyle.card, in: .circle)
             .overlay { Circle().strokeBorder(MeetingsStyle.hairline) }
             .shadow(color: .black.opacity(0.06), radius: 14, y: 4)

@@ -15,7 +15,7 @@ struct UpcomingMeetingRow: View {
                     .frame(width: 3)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(meeting.title)
-                        .font(.system(size: 18))
+                        .font(.system(size: 15))
                         .foregroundStyle(.primary)
                         .lineLimit(2)
                     UpcomingMeetingTime(meeting: meeting, isNow: isNow)

@@ -9,11 +9,11 @@ enum MeetingsStyle {
     static let rowRadius: CGFloat = 12
     static let pagePadding: CGFloat = 28
 
-    static let pageTitle = Font.system(size: 40, design: .serif)
-    static let dayNumber = Font.system(size: 44, weight: .light, design: .serif)
-    static let rowTitle = Font.system(size: 17)
-    static let rowDetail = Font.system(size: 15)
-    static let body = Font.system(size: 16)
+    static let pageTitle = Font.system(size: 30, design: .serif)
+    static let dayNumber = Font.system(size: 34, weight: .light, design: .serif)
+    static let rowTitle = Font.system(size: 15)
+    static let rowDetail = Font.system(size: 13)
+    static let body = Font.system(size: 14)
 
     /// The window behind everything: warm off-white in light mode.
     static let canvas = dynamic(light: NSColor(red: 0.969, green: 0.969, blue: 0.957, alpha: 1), dark: .windowBackgroundColor)
