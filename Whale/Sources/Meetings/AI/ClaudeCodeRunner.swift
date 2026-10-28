@@ -5,17 +5,22 @@ import Foundation
 /// It gets no built-in tools at all, no settings, hooks or CLAUDE.md from the user's setup,
 /// and no MCP servers but Whale's: it can read meetings and nothing else.
 struct ClaudeCodeRunner: AgentRunning {
+    /// Empty to find Claude Code automatically.
+    var command = ""
     var access: MeetingToolsAccess = .shared
 
     func run(_ request: AgentRequest) -> AsyncThrowingStream<AgentEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
                 do {
-                    guard let claude = await CommandLineEnvironment.shared.executable(named: "claude") else {
+                    guard let claude = await CommandLineEnvironment.shared.claudeExecutable(command: command) else {
                         throw AgentError.notInstalled("Claude Code")
                     }
                     let environment = await CommandLineEnvironment.shared.environment()
                     var sawText = false
+                    var failure: String?
+                    defer { if let failure { DiagnosticLog.log("[Meetings] Claude Code: \(failure)") } }
+                    do {
                     for try await line in ProcessRunner.lines(
                         executable: claude,
                         arguments: arguments(for: request),
@@ -23,10 +28,14 @@ struct ClaudeCodeRunner: AgentRunning {
                         directory: FileManager.default.temporaryDirectory,
                         input: request.prompt
                     ) {
-                        for event in Self.events(from: line, sawText: &sawText) {
+                        for event in Self.events(from: line, sawText: &sawText, failure: &failure) {
                             continuation.yield(event)
                         }
                     }
+                    } catch where failure != nil {
+                        // The tool exits non-zero after printing why; that reason is the error.
+                    }
+                    if let failure { throw AgentError.failed(failure) }
                     continuation.finish()
                 } catch {
                     continuation.finish(throwing: error)
@@ -66,7 +75,7 @@ struct ClaudeCodeRunner: AgentRunning {
     }
 
     /// Reads one line of `stream-json`.
-    static func events(from line: String, sawText: inout Bool) -> [AgentEvent] {
+    static func events(from line: String, sawText: inout Bool, failure: inout String?) -> [AgentEvent] {
         guard let object = try? JSONSerialization.jsonObject(with: Data(line.utf8)) as? [String: Any],
               let type = object["type"] as? String else { return [] }
         switch type {
@@ -90,8 +99,8 @@ struct ClaudeCodeRunner: AgentRunning {
             }
         case "result":
             if object["is_error"] as? Bool == true {
-                let message = object["result"] as? String ?? "Claude Code reported an error."
-                return [.text("⚠️ " + message)]
+                failure = object["result"] as? String ?? "Claude Code reported an error."
+                return []
             }
             if !sawText, let text = object["result"] as? String {
                 return [.text(text)]

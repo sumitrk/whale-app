@@ -13,6 +13,7 @@ struct RecordedMeetingsSection: View {
                     systemImage: "waveform",
                     description: Text("Press Start now on a meeting, or Record now, and its transcript appears here.")
                 )
+                .frame(maxWidth: .infinity)
             }
             ForEach(groups) { group in
                 VStack(alignment: .leading, spacing: 4) {

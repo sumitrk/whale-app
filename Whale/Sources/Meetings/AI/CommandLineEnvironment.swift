@@ -20,6 +20,22 @@ actor CommandLineEnvironment {
         return path
     }
 
+    /// The command that runs Claude Code: the one the user named, or a `claude-cliproxy`
+    /// wrapper when there is one (it routes Claude Code through a local proxy and sets up its
+    /// own environment), or plain `claude`.
+    func claudeExecutable(command: String) async -> URL? {
+        let named = command.trimmingCharacters(in: .whitespaces)
+        if !named.isEmpty {
+            if named.hasPrefix("/") || named.hasPrefix("~") {
+                let url = URL(fileURLWithPath: (named as NSString).expandingTildeInPath)
+                return FileManager.default.isExecutableFile(atPath: url.path) ? url : nil
+            }
+            return await executable(named: named)
+        }
+        if let wrapper = await executable(named: "claude-cliproxy") { return wrapper }
+        return await executable(named: "claude")
+    }
+
     func executable(named name: String) async -> URL? {
         for directory in await path().split(separator: ":") {
             let url = URL(fileURLWithPath: String(directory)).appending(path: name)
@@ -33,7 +49,10 @@ actor CommandLineEnvironment {
     func environment(extra: [String: String] = [:]) async -> [String: String] {
         var environment = ProcessInfo.processInfo.environment
         environment["PATH"] = await path()
-        for key in ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "OPENAI_API_KEY"] {
+        // Also drops what a parent Claude Code or Codex session leaves behind (a proxy URL,
+        // session sockets) when Whale itself was started from one.
+        let inherited = ["ANTHROPIC_", "CLAUDE_", "CLAUDECODE", "OPENAI_", "CODEX_"]
+        for key in environment.keys where inherited.contains(where: key.hasPrefix) {
             environment.removeValue(forKey: key)
         }
         environment.merge(extra) { _, new in new }

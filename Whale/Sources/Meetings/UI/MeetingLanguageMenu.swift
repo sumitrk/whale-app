@@ -36,7 +36,7 @@ struct MeetingLanguageMenu: View {
         ) { language in
             Button("Transcribe again") { controller.retranscribe(meeting.id, language: language) }
         } message: { language in
-            Text("Whale replaces this transcript with a new one from the recording, using the \(language.title) model.")
+            Text("Whale replaces this transcript with a new one from the recording, using the \(language.title) model. The summary stays until you summarise again.")
         }
     }
 
@@ -44,8 +44,8 @@ struct MeetingLanguageMenu: View {
         Binding { pendingLanguage != nil } set: { if !$0 { pendingLanguage = nil } }
     }
 
+    /// Picking the current language transcribes the meeting again with the same model.
     private func choose(_ language: MeetingLanguage) {
-        guard language != meeting.language else { return }
         pendingLanguage = language
     }
 }

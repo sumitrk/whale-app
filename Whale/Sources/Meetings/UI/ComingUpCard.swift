@@ -12,6 +12,7 @@ struct ComingUpCard: View {
                     description: Text("Meetings from your calendar for today and tomorrow show up here.")
                 )
                 .padding(.vertical, 24)
+                .frame(maxWidth: .infinity)
             } else {
                 ForEach(days) { day in
                     ComingUpDayRow(day: day)

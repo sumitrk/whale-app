@@ -16,6 +16,14 @@ struct MeetingAISettingsView: View {
                         .labelsHidden()
                         .fixedSize()
                 }
+                if settings.provider == .claudeCode {
+                    SettingsRow("Claude command", subtitle: "Leave empty to use claude-cliproxy when it's installed, otherwise claude.") {
+                        TextField("Automatic", text: $settings.claudeCommand)
+                            .textFieldStyle(.roundedBorder)
+                            .frame(width: 200)
+                            .onSubmit(refresh)
+                    }
+                }
                 if settings.provider == .openRouter {
                     SettingsRow("OpenRouter model") {
                         TextField("Model", text: $settings.openRouterModel)
@@ -41,6 +49,10 @@ struct MeetingAISettingsView: View {
 
             SummaryTemplatesSection()
         }
-        .task { await controller.providers.refresh() }
+        .task { await controller.providers.refresh(claudeCommand: controller.aiSettings.claudeCommand) }
+    }
+
+    private func refresh() {
+        Task { await controller.providers.refresh(claudeCommand: controller.aiSettings.claudeCommand) }
     }
 }

@@ -22,9 +22,11 @@ final class MeetingsWindowController: NSObject, NSWindowDelegate {
             window.titlebarAppearsTransparent = true
             window.isReleasedWhenClosed = false
             window.setFrameAutosaveName("WhaleMeetingsWindow")
-            window.contentViewController = NSHostingController(
-                rootView: MeetingsRootView().environment(controller)
-            )
+            let hosting = NSHostingController(rootView: MeetingsRootView().environment(controller))
+            // Only the minimum comes from SwiftUI; otherwise the window shrinks to it on open.
+            hosting.sizingOptions = .minSize
+            window.contentViewController = hosting
+            window.setContentSize(NSSize(width: 980, height: 820))
             window.delegate = self
             if !window.setFrameUsingName("WhaleMeetingsWindow") {
                 window.center()

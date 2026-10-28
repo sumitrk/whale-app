@@ -68,7 +68,7 @@ final class MeetingsController {
         bridge.start()
         self.bridge = bridge
 
-        Task { await providers.refresh() }
+        Task { await providers.refresh(claudeCommand: aiSettings.claudeCommand) }
     }
 
     // MARK: Recording

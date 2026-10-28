@@ -8,6 +8,8 @@ import Observation
 final class MeetingAISettings {
     var provider: AIProvider { didSet { save() } }
     var claudeModel: String { didSet { save() } }
+    /// The command that runs Claude Code; empty finds it automatically.
+    var claudeCommand: String { didSet { save() } }
     var codexModel: String { didSet { save() } }
     var openRouterModel: String { didSet { save() } }
     var templates: [SummaryTemplate] { didSet { save() } }
@@ -20,6 +22,7 @@ final class MeetingAISettings {
     private struct Stored: Codable {
         var provider: AIProvider
         var claudeModel: String
+        var claudeCommand: String?
         var codexModel: String
         var openRouterModel: String
         var templates: [SummaryTemplate]
@@ -31,7 +34,8 @@ final class MeetingAISettings {
         self.defaults = defaults
         let stored = defaults.data(forKey: Self.key).flatMap { try? JSONDecoder().decode(Stored.self, from: $0) }
         provider = stored?.provider ?? .claudeCode
-        claudeModel = stored?.claudeModel ?? "sonnet"
+        claudeModel = stored?.claudeModel ?? "haiku"
+        claudeCommand = stored?.claudeCommand ?? ""
         codexModel = stored?.codexModel ?? ""
         openRouterModel = stored?.openRouterModel ?? OpenRouterAgentRunner.defaultModel
         templates = stored?.templates.isEmpty == false ? stored!.templates : SummaryTemplate.defaults
@@ -57,7 +61,7 @@ final class MeetingAISettings {
 
     func runner(toolbox: @escaping @MainActor @Sendable (String, [String: Any]) -> String) -> any AgentRunning {
         switch provider {
-        case .claudeCode: ClaudeCodeRunner()
+        case .claudeCode: ClaudeCodeRunner(command: claudeCommand)
         case .codex: CodexRunner()
         case .openRouter: OpenRouterAgentRunner(toolbox: toolbox)
         }
@@ -67,6 +71,7 @@ final class MeetingAISettings {
         let stored = Stored(
             provider: provider,
             claudeModel: claudeModel,
+            claudeCommand: claudeCommand,
             codexModel: codexModel,
             openRouterModel: openRouterModel,
             templates: templates,

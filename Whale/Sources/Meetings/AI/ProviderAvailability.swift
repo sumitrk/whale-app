@@ -21,9 +21,9 @@ final class ProviderAvailability {
         statuses[provider] ?? .checking
     }
 
-    func refresh() async {
+    func refresh(claudeCommand: String = "") async {
         for provider in AIProvider.allCases { statuses[provider] = .checking }
-        async let claude = Self.claudeStatus()
+        async let claude = Self.claudeStatus(command: claudeCommand)
         async let codex = Self.codexStatus()
         statuses[.claudeCode] = await claude
         statuses[.codex] = await codex
@@ -31,8 +31,8 @@ final class ProviderAvailability {
         statuses[.openRouter] = hasKey ? .ready("API key saved") : .unavailable("Add a key in Settings > AI Actions")
     }
 
-    private static func claudeStatus() async -> Status {
-        guard let claude = await CommandLineEnvironment.shared.executable(named: "claude") else {
+    private static func claudeStatus(command: String) async -> Status {
+        guard let claude = await CommandLineEnvironment.shared.claudeExecutable(command: command) else {
             return .unavailable("Claude Code isn't installed")
         }
         let environment = await CommandLineEnvironment.shared.environment()
@@ -43,7 +43,8 @@ final class ProviderAvailability {
         }
         guard object["loggedIn"] as? Bool == true else { return .unavailable("Run `claude` and sign in") }
         let plan = (object["subscriptionType"] as? String).map { "\($0.capitalized) plan" }
-        return .ready(plan ?? "Signed in")
+        let via = claude.lastPathComponent == "claude" ? "" : " · via \(claude.lastPathComponent)"
+        return .ready((plan ?? "Signed in") + via)
     }
 
     private static func codexStatus() async -> Status {

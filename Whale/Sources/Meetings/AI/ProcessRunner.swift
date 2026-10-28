@@ -43,11 +43,12 @@ enum ProcessRunner {
                 _ = errors.append(handle.availableData)
             }
             process.terminationHandler = { process in
+                // Not read to end of file: a helper the tool leaves running can hold the pipes
+                // open for good. Give the last output a moment to arrive, then stop reading.
+                Thread.sleep(forTimeInterval: 0.2)
                 stdout.fileHandleForReading.readabilityHandler = nil
                 stderr.fileHandleForReading.readabilityHandler = nil
-                let rest = stdout.fileHandleForReading.readDataToEndOfFile()
-                for line in buffer.append(rest) + buffer.flush() { continuation.yield(line) }
-                _ = errors.append(stderr.fileHandleForReading.readDataToEndOfFile())
+                for line in buffer.flush() { continuation.yield(line) }
                 if process.terminationStatus == 0 || process.terminationReason == .uncaughtSignal {
                     continuation.finish()
                 } else {

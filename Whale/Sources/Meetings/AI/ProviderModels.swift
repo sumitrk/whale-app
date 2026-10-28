@@ -3,9 +3,9 @@ import Foundation
 /// The models each provider offers in the model menu.
 enum ProviderModels {
     static let claude: [(id: String, title: String)] = [
+        ("haiku", "Haiku"),
         ("sonnet", "Sonnet"),
         ("opus", "Opus"),
-        ("haiku", "Haiku"),
     ]
 
     /// The models Codex lists for the signed-in account, from the cache Codex keeps.

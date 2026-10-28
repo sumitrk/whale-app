@@ -85,6 +85,8 @@ struct CodexRunner: AgentRunning {
             url = "\(access.url)"
             bearer_token_env_var = "WHALE_MCP_TOKEN"
             tool_timeout_sec = 30
+            # Whale's tools only read meetings; asking first would stall a headless run.
+            default_tools_approval_mode = "approve"
 
             """
         }

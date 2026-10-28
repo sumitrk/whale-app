@@ -13,14 +13,26 @@ final class AgentOutputParsingTests: XCTestCase {
             #"{"type":"stream_event","event":{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"to March."}}}"#,
             #"{"type":"result","subtype":"success","is_error":false,"result":"Pricing moved to March.","session_id":"0a42-s"}"#,
         ]
-        let events = lines.flatMap { ClaudeCodeRunner.events(from: $0, sawText: &sawText) }
+        var failure: String?
+        let events = lines.flatMap { ClaudeCodeRunner.events(from: $0, sawText: &sawText, failure: &failure) }
+        XCTAssertNil(failure)
         XCTAssertEqual(events, [.session("0a42-s"), .toolUse("search_meetings"), .textDelta("Pricing moved "), .textDelta("to March.")])
     }
 
     func testClaudeCodeResultStandsInWhenNothingStreamed() {
         var sawText = false
-        let events = ClaudeCodeRunner.events(from: #"{"type":"result","is_error":false,"result":"pong"}"#, sawText: &sawText)
+        var failure: String?
+        let events = ClaudeCodeRunner.events(from: #"{"type":"result","is_error":false,"result":"pong"}"#, sawText: &sawText, failure: &failure)
         XCTAssertEqual(events, [.text("pong")])
+    }
+
+    /// What Claude Code prints when the account can't use it; the sentence is the error to show.
+    func testClaudeCodeErrorResultBecomesTheFailure() {
+        var sawText = false
+        var failure: String?
+        let line = #"{"type":"result","subtype":"success","is_error":true,"result":"Your organization has disabled Claude subscription access for Claude Code · Use an Anthropic API key instead, or ask your admin to enable access"}"#
+        XCTAssertEqual(ClaudeCodeRunner.events(from: line, sawText: &sawText, failure: &failure), [])
+        XCTAssertEqual(failure?.hasPrefix("Your organization has disabled"), true)
     }
 
     func testCodexExecJSON() {
