@@ -55,6 +55,14 @@ enum AppActivationPolicy {
     static func apply(needsForegroundApp: Bool) {
         NSApp.setActivationPolicy(policy(needsForegroundApp: needsForegroundApp))
     }
+
+    /// Whether some window still needs the app in the Dock: the launch's own, or Meetings.
+    /// Asked when any other window closes, so closing Settings doesn't take the Dock icon
+    /// away from an open Meetings window.
+    @MainActor
+    static var needsForegroundApp: Bool {
+        LaunchPresentation.current.needsForegroundApp || MeetingsWindowController.shared.isOpen
+    }
 }
 
 /// Starts a user-initiated Sparkle check while the menu-bar app still owns the event.
@@ -100,6 +108,18 @@ final class UpdaterState: ObservableObject {
 
 @MainActor
 private final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        let meetings = MeetingsController.shared
+        meetings.openWindow = { MeetingsWindowController.shared.show(controller: meetings) }
+        meetings.start()
+    }
+
+    /// Clicking the Dock icon with no window open brings Meetings back.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        if !hasVisibleWindows { MeetingsController.shared.openWindow?() }
+        return true
+    }
+
     func applicationWillFinishLaunching(_ notification: Notification) {
         // Before launch completes, so a launch that owes a window *is* a foreground app
         // by the time macOS hands out the launch activation — and one that owes nothing
@@ -142,6 +162,7 @@ struct TranscribeMeetingApp: App {
     var body: some Scene {
         MenuBarExtra {
             MenuBarView(updater: updaterController?.updater)
+                .environment(MeetingsController.shared)
                 .environmentObject(appState)
                 .environmentObject(accessibilityController)
                 .environmentObject(settingsCoordinator)
@@ -153,6 +174,7 @@ struct TranscribeMeetingApp: App {
 
         Settings {
             SettingsView(updater: updaterController?.updater)
+                .environment(MeetingsController.shared)
                 .environmentObject(appState)
                 .environmentObject(accessibilityController)
                 .environmentObject(settingsCoordinator)

@@ -27,8 +27,8 @@ enum AIActionError: LocalizedError {
 /// run, no retries — the coordinator owns the timeout and cancellation.
 @MainActor
 final class OpenRouterClient {
-    static let model = "openai/gpt-5.6-luna"
-    static let endpoint = URL(string: "https://openrouter.ai/api/v1/chat/completions")!
+    nonisolated static let model = "openai/gpt-5.6-luna"
+    nonisolated static let endpoint = URL(string: "https://openrouter.ai/api/v1/chat/completions")!
 
     private let session: URLSession
     private var activeRuns: [UUID: Task<String, Error>] = [:]

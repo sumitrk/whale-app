@@ -9,6 +9,8 @@ enum SettingsPage: String, CaseIterable, Identifiable {
     case vocabulary
     case replacements
     case aiActions
+    case meetings
+    case meetingAI
     case history
     case permissions
 
@@ -23,6 +25,8 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .vocabulary: "Vocabulary"
         case .replacements: "Replacements"
         case .aiActions: "AI Actions"
+        case .meetings: "Meetings"
+        case .meetingAI: "Summaries & chat"
         case .history: "History"
         case .permissions: "Permissions"
         }
@@ -37,6 +41,8 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .vocabulary: "character.book.closed.fill"
         case .replacements: "arrow.left.arrow.right"
         case .aiActions: "sparkles"
+        case .meetings: "person.2.wave.2.fill"
+        case .meetingAI: "text.bubble.fill"
         case .history: "clock.arrow.circlepath"
         case .permissions: "lock.shield.fill"
         }
@@ -51,6 +57,8 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .vocabulary: .settingsYellow
         case .replacements: .settingsPink
         case .aiActions: .settingsPurple
+        case .meetings: .settingsRed
+        case .meetingAI: .settingsCyan
         case .history: .settingsOrange
         case .permissions: .settingsGreen
         }
@@ -59,6 +67,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
     /// A run of pages under one sidebar heading.
     enum Group: CaseIterable, Identifiable {
         case dictation
+        case meetings
         case data
 
         var id: Self { self }
@@ -66,6 +75,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         var title: String? {
             switch self {
             case .dictation: nil
+            case .meetings: "Meetings"
             case .data: "Privacy"
             }
         }
@@ -73,6 +83,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         var pages: [SettingsPage] {
             switch self {
             case .dictation: [.general, .shortcuts, .models, .cleanUp, .vocabulary, .replacements, .aiActions]
+            case .meetings: [.meetings, .meetingAI]
             case .data: [.history, .permissions]
             }
         }

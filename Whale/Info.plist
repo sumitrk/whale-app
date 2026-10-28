@@ -18,8 +18,12 @@
 	<string>54</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.2</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Whale records the audio of your calls so it can transcribe meetings.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Whale reads your calendar to show upcoming meetings, remind you before them, and name your recordings.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>TranscribeMeeting records your microphone during meetings.</string>
+	<string>Whale records your microphone for dictation and meetings.</string>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUEnableInstallerLauncherService</key>

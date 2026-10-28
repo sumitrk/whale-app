@@ -15,6 +15,8 @@ struct SettingsPageView: View {
         case .vocabulary: VocabularySettingsView()
         case .replacements: ReplacementsSettingsView()
         case .aiActions: AIActionSettingsView()
+        case .meetings: MeetingsSettingsView()
+        case .meetingAI: MeetingAISettingsView()
         case .history: HistoryView()
         case .permissions: PermissionsSettingsView()
         }

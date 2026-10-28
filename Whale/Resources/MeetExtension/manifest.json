@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Whale for Google Meet",
+  "version": "1.0",
+  "description": "Tells the Whale app on this Mac who is speaking in a Google Meet call, so its transcript names them.",
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

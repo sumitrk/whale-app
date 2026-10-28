@@ -51,7 +51,7 @@ final class SettingsCoordinator: ObservableObject {
             queue: .main
         ) { _ in
             Task { @MainActor in
-                AppActivationPolicy.apply(needsForegroundApp: LaunchPresentation.current.needsForegroundApp)
+                AppActivationPolicy.apply(needsForegroundApp: AppActivationPolicy.needsForegroundApp)
             }
         }
     }

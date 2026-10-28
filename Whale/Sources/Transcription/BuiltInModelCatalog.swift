@@ -33,6 +33,7 @@ enum BuiltInModelID: String, CaseIterable, Codable, Identifiable, Sendable {
     case parakeetEnglishV2
     case barkCleanEnglish
     case whisperLargeV3Turbo
+    case whisperHinglish
     case whisperLocalFolder
     case appleSpeech
 
@@ -172,6 +173,20 @@ enum BuiltInModelCatalog {
             detail: "WhisperKit • OpenAI Whisper large-v3-turbo • Runs locally on-device",
             markdownLabel: "Whisper Large V3 Turbo",
             downloadSize: "3.2 GB"
+        ),
+        // Oriserve's Whisper fine-tune that writes Hindi and Hinglish in English letters, as an
+        // 8-bit WhisperKit conversion. It reads Hindi under Whisper's English language token.
+        BuiltInModelDescriptor(
+            id: .whisperHinglish,
+            group: .whisper,
+            source: .bundled,
+            provisioning: .download,
+            title: "Hinglish",
+            capabilityLabel: "Hindi and English, written in English letters",
+            declaredLanguageCapability: .single(code: "en"),
+            detail: "Oriserve Whisper Hindi2Hinglish Apex (Apache 2.0) • Runs locally on-device",
+            markdownLabel: "Whisper Hindi2Hinglish Apex",
+            downloadSize: "820 MB"
         ),
         BuiltInModelDescriptor(
             id: .appleSpeech,

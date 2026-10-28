@@ -39,6 +39,10 @@ struct MenuBarView: View {
             Divider()
         }
 
+        MeetingsMenuItems()
+
+        Divider()
+
         Button {
             openSettingsWindow(section: settingsCoordinator.selection)
         } label: {

@@ -160,6 +160,7 @@
 		7E6EFD8A98BE21A46715F936 /* SettingsTint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 641F88FF1577EDA699BFDED4 /* SettingsTint.swift */; };
 		EEEF30D57B637BB607F77C39 /* SettingsWindowConfigurator.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB891FA861453A48C47B27A /* SettingsWindowConfigurator.swift */; };
 		00D5C39241E136CF947EF57E /* SidebarBlur.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBAFE805D7EC418BED1AEAD /* SidebarBlur.swift */; };
+		MTG000000000000000000004 /* MeetExtension in Resources */ = {isa = PBXBuildFile; fileRef = MTG000000000000000000003 /* MeetExtension */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -321,7 +322,13 @@
 		641F88FF1577EDA699BFDED4 /* SettingsTint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTint.swift; sourceTree = "<group>"; };
 		EEB891FA861453A48C47B27A /* SettingsWindowConfigurator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowConfigurator.swift; sourceTree = "<group>"; };
 		ECBAFE805D7EC418BED1AEAD /* SidebarBlur.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarBlur.swift; sourceTree = "<group>"; };
+		MTG000000000000000000003 /* MeetExtension */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MeetExtension; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		MTG000000000000000000001 /* Meetings */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Whale/Sources/Meetings; sourceTree = "<group>"; };
+		MTG000000000000000000002 /* MeetingsTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = WhaleTests/Meetings; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		AA0000000000000000000031 /* Frameworks */ = {
@@ -503,7 +510,9 @@
 			isa = PBXGroup;
 			children = (
 				1FF43984F054E7654B1EEA37 /* Sources */,
+				MTG000000000000000000001 /* Meetings */,
 				AA0000000000000000000021 /* WhaleTests */,
+				MTG000000000000000000002 /* MeetingsTests */,
 				C3D4E5F6A7B8C9D0E1F2A3B5 /* Resources */,
 				FD08E838474B977A29696F57 /* Frameworks */,
 				1DB310FC63230A872DF63309 /* Products */,
@@ -536,6 +545,7 @@
 		C3D4E5F6A7B8C9D0E1F2A3B5 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				MTG000000000000000000003 /* MeetExtension */,
 				B2C3D4E5F6A7B8C9D0E1F2A3 /* Assets.xcassets */,
 			);
 			name = Resources;
@@ -627,6 +637,9 @@
 			);
 			dependencies = (
 			);
+			fileSystemSynchronizedGroups = (
+				MTG000000000000000000001 /* Meetings */,
+			);
 			name = Whale;
 			packageProductDependencies = (
 				1C91A4D72C0C4A0B9F20A111 /* FluidAudio */,
@@ -650,6 +663,9 @@
 			);
 			dependencies = (
 				AA0000000000000000000052 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				MTG000000000000000000002 /* MeetingsTests */,
 			);
 			name = WhaleTests;
 			packageProductDependencies = (
@@ -711,6 +727,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				MTG000000000000000000004 /* MeetExtension in Resources */,
 				A1B2C3D4E5F6A7B8C9D0E1F2 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

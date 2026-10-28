@@ -241,7 +241,7 @@ private struct ModelRow: View {
             return AppRuntimeInfo.current.parakeetEnglishV2DirectoryURL.path
         case .barkCleanEnglish:
             return AppRuntimeInfo.current.barkCleanDirectoryURL.path
-        case .whisperLargeV3Turbo, .whisperLocalFolder:
+        case .whisperLargeV3Turbo, .whisperHinglish, .whisperLocalFolder:
             return settings.localModelPath(for: model.id)
         case .appleSpeech:
             return nil
