@@ -9,8 +9,8 @@ enum MeetingsStyle {
     static let rowRadius: CGFloat = 12
     static let pagePadding: CGFloat = 28
 
-    static let pageTitle = Font.system(size: 25, design: .serif)
-    static let dayNumber = Font.system(size: 28, weight: .light, design: .serif)
+    static let pageTitle = serif(size: 25)
+    static let dayNumber = serif(size: 28)
     static let rowTitle = Font.system(size: 14)
     static let rowDetail = Font.system(size: 13)
     static let body = Font.system(size: 13)
@@ -47,6 +47,13 @@ enum MeetingsStyle {
     static func tilePalette(for title: String) -> TilePalette {
         let sum = title.unicodeScalars.reduce(0) { $0 + Int($1.value) }
         return tilePalettes[sum % tilePalettes.count]
+    }
+
+    /// Kalice when it's installed on this Mac, Apple's New York otherwise.
+    static func serif(size: CGFloat) -> Font {
+        NSFont(name: "Kalice-Regular", size: size) != nil
+            ? .custom("Kalice-Regular", fixedSize: size)
+            : .system(size: size, design: .serif)
     }
 
     private static func dynamic(light: NSColor, dark: NSColor) -> Color {

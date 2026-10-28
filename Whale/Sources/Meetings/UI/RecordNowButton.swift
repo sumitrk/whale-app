@@ -6,14 +6,20 @@ struct RecordNowButton: View {
 
     var body: some View {
         if controller.session.isRecording {
-            Button("Stop recording", systemImage: "stop.fill", action: controller.stopRecording)
-                .labelStyle(.titleAndIcon)
-                .foregroundStyle(MeetingsStyle.recording)
+            Button(action: controller.stopRecording) {
+                Label("Stop recording", systemImage: "stop.fill")
+                    .labelStyle(.titleAndIcon)
+                    .padding(.horizontal, 10)
+            }
+            .foregroundStyle(MeetingsStyle.recording)
                 .help("Stop recording the meeting")
         } else {
-            Button("Record now", systemImage: "plus", action: recordNow)
-                .labelStyle(.titleAndIcon)
-                .help("Start recording a meeting now")
+            Button(action: recordNow) {
+                Label("Record now", systemImage: "plus")
+                    .labelStyle(.titleAndIcon)
+                    .padding(.horizontal, 10)
+            }
+            .help("Start recording a meeting now")
         }
     }
 

@@ -7,7 +7,7 @@ struct MeetingTile: View {
     var body: some View {
         let palette = MeetingsStyle.tilePalette(for: title)
         Text(title.first.map { String($0).uppercased() } ?? "M")
-            .font(.system(size: 16, design: .serif))
+            .font(MeetingsStyle.serif(size: 16))
             .foregroundStyle(palette.letter)
             .frame(width: 30, height: 30)
             .background(palette.fill, in: .rect(cornerRadius: 7))
