@@ -328,6 +328,7 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		MTG000000000000000000001 /* Meetings */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Whale/Sources/Meetings; sourceTree = "<group>"; };
 		MTG000000000000000000002 /* MeetingsTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = WhaleTests/Meetings; sourceTree = "<group>"; };
+		MTG000000000000000000005 /* Speech */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Whale/Sources/Speech; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -511,6 +512,7 @@
 			children = (
 				1FF43984F054E7654B1EEA37 /* Sources */,
 				MTG000000000000000000001 /* Meetings */,
+				MTG000000000000000000005 /* Speech */,
 				AA0000000000000000000021 /* WhaleTests */,
 				MTG000000000000000000002 /* MeetingsTests */,
 				C3D4E5F6A7B8C9D0E1F2A3B5 /* Resources */,
@@ -639,6 +641,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				MTG000000000000000000001 /* Meetings */,
+				MTG000000000000000000005 /* Speech */,
 			);
 			name = Whale;
 			packageProductDependencies = (

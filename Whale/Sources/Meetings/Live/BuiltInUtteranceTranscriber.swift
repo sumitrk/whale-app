@@ -6,6 +6,7 @@ import Foundation
 struct BuiltInUtteranceTranscriber: UtteranceTranscribing {
     let modelID: BuiltInModelID
     var backends: TranscriptionBackends = .shared
+    var speechGate: SpeechGate = .shared
 
     /// What Whisper says to near-silence. Dropped only from short utterances, where it's
     /// almost always invented.
@@ -14,6 +15,8 @@ struct BuiltInUtteranceTranscriber: UtteranceTranscribing {
     ]
 
     func transcribe(_ samples: [Float]) async throws -> String {
+        // Breaths, clicks and room noise between sentences would come back as "Okay." or "Yeah.".
+        guard await speechGate.containsSpeech(samples) else { return "" }
         let url = FileManager.default.temporaryDirectory
             .appending(path: "whale-utterance-\(UUID().uuidString).wav")
         try AudioProcessing.wavData(samples).write(to: url)

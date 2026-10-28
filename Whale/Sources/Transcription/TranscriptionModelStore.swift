@@ -109,6 +109,8 @@ final class TranscriptionModelStore: ObservableObject {
             }
         }
         try await backends[modelID].prepare(modelID: modelID)
+        // Ready before the first press, so a silent one is caught without a wait.
+        await SpeechGate.shared.prepare()
     }
 
     func install(_ modelID: BuiltInModelID) {
