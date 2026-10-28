@@ -30,7 +30,8 @@ enum MeetingsStyle {
     static let wash = dynamic(light: NSColor(red: 0.933, green: 0.929, blue: 0.914, alpha: 1), dark: NSColor(white: 0.22, alpha: 1))
     static let hairline = dynamic(light: NSColor(white: 0, alpha: 0.09), dark: NSColor(white: 1, alpha: 0.12))
     /// Body text: a soft near-black, like ink on paper.
-    static let ink = dynamic(light: NSColor(red: 0.25, green: 0.25, blue: 0.23, alpha: 1), dark: NSColor(white: 0.88, alpha: 1))
+    static let ink = Color(nsColor: inkColor)
+    static let inkColor = dynamicColor(light: NSColor(red: 0.25, green: 0.25, blue: 0.23, alpha: 1), dark: NSColor(white: 0.88, alpha: 1))
     /// "Now · 17:00 – 18:00".
     static let live = dynamic(light: NSColor(red: 0.40, green: 0.45, blue: 0.10, alpha: 1), dark: NSColor(red: 0.70, green: 0.80, blue: 0.35, alpha: 1))
     static let recording = Color.red
@@ -58,14 +59,22 @@ enum MeetingsStyle {
 
     /// Kalice when it's installed on this Mac, Apple's New York otherwise.
     static func serif(size: CGFloat) -> Font {
-        NSFont(name: "Kalice-Regular", size: size) != nil
-            ? .custom("Kalice-Regular", fixedSize: size)
-            : .system(size: size, design: .serif)
+        Font(serifFont(size: size))
+    }
+
+    static func serifFont(size: CGFloat) -> NSFont {
+        if let kalice = NSFont(name: "Kalice-Regular", size: size) { return kalice }
+        let system = NSFont.systemFont(ofSize: size)
+        return system.fontDescriptor.withDesign(.serif).flatMap { NSFont(descriptor: $0, size: size) } ?? system
     }
 
     private static func dynamic(light: NSColor, dark: NSColor) -> Color {
-        Color(nsColor: NSColor(name: nil) { appearance in
+        Color(nsColor: dynamicColor(light: light, dark: dark))
+    }
+
+    private static func dynamicColor(light: NSColor, dark: NSColor) -> NSColor {
+        NSColor(name: nil) { appearance in
             appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? dark : light
-        })
+        }
     }
 }
