@@ -35,6 +35,8 @@ enum MeetingsStyle {
     /// "Now · 17:00 – 18:00".
     static let live = dynamic(light: NSColor(red: 0.40, green: 0.45, blue: 0.10, alpha: 1), dark: NSColor(red: 0.70, green: 0.80, blue: 0.35, alpha: 1))
     static let recording = Color.red
+    /// The bars beside the chat bar while recording, green like Granola's.
+    static let liveBars = Color(red: 0.45, green: 0.72, blue: 0.20)
 
     /// The letter tiles beside recorded meetings: a pastel fill, a deeper edge, a dark letter.
     struct TilePalette {

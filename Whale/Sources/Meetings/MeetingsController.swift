@@ -82,6 +82,7 @@ final class MeetingsController {
         let event = upcoming ?? call?.code.flatMap(calendar.meeting(meetCode:))
         let knownTitle = event?.title ?? title ?? call?.title
         let attendees = event?.attendees ?? call?.participants.filter { !SpeakerTimeline.selfNames.contains($0.lowercased()) } ?? []
+        session.echoCancellation = preferences.echoCancellation
         Task {
             do {
                 try await session.start(
@@ -96,6 +97,19 @@ final class MeetingsController {
             } catch {
                 alert = error.localizedDescription
                 openWindow?()
+            }
+        }
+    }
+
+    /// Records more of a stopped meeting, from its own page.
+    func resumeRecording(_ meetingID: UUID) {
+        guard !session.isRecording else { return }
+        session.echoCancellation = preferences.echoCancellation
+        Task {
+            do {
+                try await session.resume(meetingID)
+            } catch {
+                alert = error.localizedDescription
             }
         }
     }

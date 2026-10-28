@@ -25,7 +25,8 @@ enum MeetingRetranscriber {
         let config = MeetingSession.segmenterConfig(for: language)
         var lines: [TranscriptLine] = []
         for track in MeetingTrack.allCases {
-            let url = folder.audioURL(for: track)
+          for (part, offset) in meeting.recordingParts.enumerated() {
+            let url = folder.audioURL(for: track, part: part)
             guard FileManager.default.fileExists(atPath: url.path) else { continue }
             let samples = try await Task.detached { try TrackFileWriter.readSamples(from: url) }.value
             var segmenter = SpeechSegmenter(config: config)
@@ -34,7 +35,7 @@ enum MeetingRetranscriber {
             for utterance in utterances {
                 let text = LiveTrackTranscriber.clean(try await transcriber.transcribe(utterance.samples))
                 guard !text.isEmpty else { continue }
-                var line = TranscriptLine(track: track, start: utterance.start, end: utterance.end, text: text)
+                var line = TranscriptLine(track: track, start: utterance.start + offset, end: utterance.end + offset, text: text)
                 if track == .system {
                     line.speakerName = speakers.dominantSpeaker(
                         from: meeting.startedAt.addingTimeInterval(line.start),
@@ -43,6 +44,7 @@ enum MeetingRetranscriber {
                 }
                 lines.append(line)
             }
+          }
         }
         let systemLines = lines.filter { $0.track == .system }
         lines.removeAll { line in

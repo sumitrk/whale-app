@@ -13,6 +13,7 @@ final class MeetingRecorder {
     /// meeting with only the microphone is still worth keeping.
     func start(
         folder: MeetingFolder,
+        part: Int,
         transcriber: any UtteranceTranscribing,
         segmenterConfig: SpeechSegmenterConfig,
         refreshInterval: TimeInterval,
@@ -29,7 +30,7 @@ final class MeetingRecorder {
                 refreshInterval: refreshInterval,
                 onEvent: onEvent
             )
-            pipelines[track] = TrackPipeline(track: track, fileURL: folder.audioURL(for: track), transcriber: live)
+            pipelines[track] = TrackPipeline(track: track, fileURL: folder.audioURL(for: track, part: part), transcriber: live)
         }
         let pipelines = pipelines
         feedTask = Task.detached(priority: .userInitiated) {

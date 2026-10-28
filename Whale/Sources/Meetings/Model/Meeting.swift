@@ -15,6 +15,11 @@ struct Meeting: Codable, Identifiable, Hashable, Sendable {
     /// True while the title is Whale's stand-in rather than the calendar's or the user's, so
     /// the summary may name the meeting.
     var hasPlaceholderTitle: Bool?
+    /// When each stretch of recording began, in seconds from `startedAt`. A meeting stopped and
+    /// started again has more than one; nil means a single one from the start.
+    var recordingOffsets: [TimeInterval]?
+
+    var recordingParts: [TimeInterval] { recordingOffsets ?? [0] }
 
     init(
         id: UUID = UUID(),

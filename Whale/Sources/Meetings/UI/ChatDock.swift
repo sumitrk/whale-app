@@ -9,8 +9,8 @@ struct ChatDock: View {
     var body: some View {
         let chat = controller.chat(for: scopeID)
         HStack(alignment: .bottom, spacing: 12) {
-            if let live = controller.session.meeting, scopeID == live.id || scopeID == nil {
-                LiveDockButton()
+            if controller.session.isRecording || scopeID != nil {
+                MeetingRecordDock(scopeID: scopeID)
             }
             if controller.navigation.isChatOpen {
                 ChatPanel(chat: chat, close: close)

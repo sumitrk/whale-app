@@ -14,8 +14,11 @@ struct MeetingFolder: Sendable {
     var chatURL: URL { url.appending(path: "chat.json") }
     var speakersURL: URL { url.appending(path: "speakers.json") }
 
-    func audioURL(for track: MeetingTrack) -> URL {
-        url.appending(path: track.fileName)
+    /// Part 0 is `microphone.caf`; a recording continued later adds `microphone-1.caf` and on.
+    func audioURL(for track: MeetingTrack, part: Int = 0) -> URL {
+        guard part > 0 else { return url.appending(path: track.fileName) }
+        let base = (track.fileName as NSString).deletingPathExtension
+        return url.appending(path: "\(base)-\(part).caf")
     }
 
     static func defaultRoot() -> URL {

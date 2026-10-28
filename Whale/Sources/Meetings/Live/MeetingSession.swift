@@ -16,6 +16,10 @@ final class MeetingSession {
     @ObservationIgnored private var recorder: MeetingRecorder?
     @ObservationIgnored private var speakers = SpeakerTimeline()
     @ObservationIgnored var onFinished: ((Meeting) -> Void)?
+    /// Where the part being recorded starts, in seconds from the meeting's start.
+    @ObservationIgnored private var partOffset: TimeInterval = 0
+    /// Whether to cancel echo when the call plays through speakers (Settings > Meetings).
+    @ObservationIgnored var echoCancellation = true
 
     init(store: MeetingStore) {
         self.store = store
@@ -23,7 +27,7 @@ final class MeetingSession {
 
     var isRecording: Bool { meeting != nil }
 
-    /// Starts recording a meeting. Throws if the language's model isn't ready to use.
+    /// Starts recording a new meeting. Throws if the language's model isn't ready to use.
     func start(
         title: String,
         hasPlaceholderTitle: Bool = false,
@@ -33,13 +37,6 @@ final class MeetingSession {
         meetCode: String? = nil
     ) async throws {
         guard meeting == nil else { return }
-        let modelID = language.modelID
-        let backend = TranscriptionBackends.shared[modelID]
-        guard try await backend.isInstalled(modelID: modelID) else {
-            throw MeetingSessionError.modelMissing(language)
-        }
-        try await backend.prepare(modelID: modelID)
-
         let meeting = Meeting(
             title: title,
             calendarEventID: calendarEventID,
@@ -48,21 +45,50 @@ final class MeetingSession {
             meetCode: meetCode,
             hasPlaceholderTitle: hasPlaceholderTitle
         )
+        try await record(meeting, transcript: [], speakers: SpeakerTimeline())
+    }
+
+    /// Records more of a meeting that was stopped: new audio goes into a further part, and its
+    /// lines land after the ones already there.
+    func resume(_ meetingID: UUID) async throws {
+        guard meeting == nil, var meeting = store.meeting(id: meetingID) else { return }
+        let offset = max(Date.now.timeIntervalSince(meeting.startedAt), (meeting.recordingParts.last ?? 0) + 1)
+        meeting.recordingOffsets = meeting.recordingParts + [offset]
+        meeting.endedAt = nil
+        try await record(
+            meeting,
+            transcript: store.transcript(for: meetingID).sortedLines,
+            speakers: store.speakers(for: meetingID)
+        )
+    }
+
+    private func record(_ newMeeting: Meeting, transcript: [TranscriptLine], speakers timeline: SpeakerTimeline) async throws {
+        var meeting = newMeeting
+        let modelID = meeting.language.modelID
+        let backend = TranscriptionBackends.shared[modelID]
+        guard try await backend.isInstalled(modelID: modelID) else {
+            throw MeetingSessionError.modelMissing(meeting.language)
+        }
+        try await backend.prepare(modelID: modelID)
+
+        meeting.status = .recording
         store.save(meeting)
         self.meeting = meeting
-        lines = []
+        lines = transcript
         tentative = [:]
         warnings = []
-        speakers = SpeakerTimeline()
+        speakers = timeline
+        partOffset = meeting.recordingParts.last ?? 0
 
         let recorder = MeetingRecorder()
         self.recorder = recorder
         let failures = recorder.start(
             folder: store.folder(for: meeting.id),
+            part: meeting.recordingParts.count - 1,
             transcriber: BuiltInUtteranceTranscriber(modelID: modelID),
-            segmenterConfig: Self.segmenterConfig(for: language),
-            refreshInterval: language == .english ? 2 : 3,
-            echoCancellation: OutputRoute.current.needsEchoCancellation
+            segmenterConfig: Self.segmenterConfig(for: meeting.language),
+            refreshInterval: meeting.language == .english ? 2 : 3,
+            echoCancellation: echoCancellation && OutputRoute.current.needsEchoCancellation
         ) { [weak self] event in
             await self?.handle(event)
         }
@@ -139,10 +165,12 @@ final class MeetingSession {
         guard let meeting else { return }
         switch event {
         case .tentative(let track, let start, let text):
-            tentative[track] = TentativeLine(track: track, start: start, text: text)
+            tentative[track] = TentativeLine(track: track, start: start + partOffset, text: text)
         case .clearTentative(let track):
             tentative[track] = nil
         case .final(var line):
+            line.start += partOffset
+            line.end += partOffset
             if let current = tentative[line.track], current.start < line.end {
                 tentative[line.track] = nil
             }
@@ -161,7 +189,12 @@ final class MeetingSession {
     private func insert(_ line: TranscriptLine) {
         switch line.track {
         case .microphone:
-            let system = lines.filter { $0.track == .system }
+            var system = lines.filter { $0.track == .system }
+            // The other side may still be mid-sentence; what they've said so far counts too.
+            if let speaking = tentative[.system], let meeting {
+                let now = Date.now.timeIntervalSince(meeting.startedAt)
+                system.append(TranscriptLine(track: .system, start: speaking.start, end: now, text: speaking.text))
+            }
             if system.contains(where: { EchoFilter.isEcho(microphone: line, of: $0) }) { return }
             if EchoFilter.isResidue(microphone: line, during: system) { return }
         case .system:

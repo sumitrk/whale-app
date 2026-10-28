@@ -45,6 +45,14 @@ struct MeetingsSettingsView: View {
                 )
             }
 
+            SettingsSection("Echo", footer: "On laptop speakers your microphone hears the call. Cancelling it keeps the other side out of your lines, but macOS briefly drops playback when recording starts and stops. With headphones or AirPods it's never needed.") {
+                SettingsToggleRow(
+                    "Cancel echo on speakers",
+                    icon: SettingsRowIcon("speaker.wave.2.fill", .settingsTeal),
+                    isOn: $preferences.echoCancellation
+                )
+            }
+
             SettingsSection("Transcription", footer: "Change a recorded meeting's language from its page to transcribe it again with the other model.") {
                 SettingsPickerRow(
                     "Language",
