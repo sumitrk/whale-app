@@ -19,7 +19,7 @@ struct ChatInputBar: View {
         HStack(alignment: .center, spacing: 12) {
             TextField("Ask anything", text: $text, axis: .vertical)
                 .textFieldStyle(.plain)
-                .font(.system(size: 15))
+                .font(.system(size: 14))
                 .lineLimit(1...6)
                 .focused($isFocused)
                 .onSubmit(send)

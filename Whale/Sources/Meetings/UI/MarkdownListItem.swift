@@ -8,11 +8,11 @@ struct MarkdownListItem: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text(marker)
-                .font(.system(size: 15))
+                .font(.system(size: 14))
                 .foregroundStyle(.secondary)
                 .frame(minWidth: 12, alignment: .center)
             Text(text)
-                .font(.system(size: 15))
+                .font(.system(size: 14))
                 .foregroundStyle(MeetingsStyle.ink)
                 .lineSpacing(5)
                 .frame(maxWidth: .infinity, alignment: .leading)

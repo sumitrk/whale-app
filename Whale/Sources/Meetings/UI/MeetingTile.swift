@@ -7,11 +7,11 @@ struct MeetingTile: View {
     var body: some View {
         let palette = MeetingsStyle.tilePalette(for: title)
         Text(title.first.map { String($0).uppercased() } ?? "M")
-            .font(.system(size: 18, design: .serif))
+            .font(.system(size: 16, design: .serif))
             .foregroundStyle(palette.letter)
-            .frame(width: 34, height: 34)
-            .background(palette.fill, in: .rect(cornerRadius: 8))
-            .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(palette.edge) }
+            .frame(width: 30, height: 30)
+            .background(palette.fill, in: .rect(cornerRadius: 7))
+            .overlay { RoundedRectangle(cornerRadius: 7).strokeBorder(palette.edge) }
             .accessibilityHidden(true)
     }
 }
