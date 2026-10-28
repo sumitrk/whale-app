@@ -11,6 +11,7 @@ struct MeetingTitleField: View {
         TextField("Meeting name", text: $draft, axis: .vertical)
             .textFieldStyle(.plain)
             .font(MeetingsStyle.pageTitle)
+                .tracking(MeetingsStyle.serifTracking(for: MeetingsStyle.pageTitleSize))
             .foregroundStyle(MeetingsStyle.ink)
             .focused($isEditing)
             .onSubmit(save)

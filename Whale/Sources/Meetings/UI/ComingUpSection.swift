@@ -8,6 +8,7 @@ struct ComingUpSection: View {
         VStack(alignment: .leading, spacing: 18) {
             Text("Coming up")
                 .font(MeetingsStyle.pageTitle)
+                .tracking(MeetingsStyle.serifTracking(for: MeetingsStyle.pageTitleSize))
                 .foregroundStyle(MeetingsStyle.ink)
                 .padding(.leading, 14)
                 .accessibilityAddTraits(.isHeader)

@@ -9,8 +9,15 @@ enum MeetingsStyle {
     static let rowRadius: CGFloat = 12
     static let pagePadding: CGFloat = 28
 
-    static let pageTitle = serif(size: 25)
-    static let dayNumber = serif(size: 28)
+    static let pageTitleSize: CGFloat = 25
+    static let dayNumberSize: CGFloat = 28
+    static let pageTitle = serif(size: pageTitleSize)
+    static let dayNumber = serif(size: dayNumberSize)
+
+    /// Kalice sets tight at display sizes; titles get 4% of their size between letters.
+    static func serifTracking(for size: CGFloat) -> CGFloat {
+        size * 0.04
+    }
     static let rowTitle = Font.system(size: 14)
     static let rowDetail = Font.system(size: 13)
     static let body = Font.system(size: 13)

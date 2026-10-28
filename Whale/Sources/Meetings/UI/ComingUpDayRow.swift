@@ -9,6 +9,7 @@ struct ComingUpDayRow: View {
             HStack(alignment: .top, spacing: 12) {
                 Text(day.date, format: .dateTime.day())
                     .font(MeetingsStyle.dayNumber)
+                .tracking(MeetingsStyle.serifTracking(for: MeetingsStyle.dayNumberSize))
                     .foregroundStyle(MeetingsStyle.ink)
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(spacing: 6) {
