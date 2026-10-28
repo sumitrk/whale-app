@@ -37,11 +37,10 @@ final class MicrophoneCapture {
         try engine.start()
     }
 
+    /// Not switching voice processing off first: that reconfigures the device a second time,
+    /// another drop-out in whatever's playing. Releasing the engine tears it down quietly.
     func stop() {
         engine.inputNode.removeTap(onBus: 0)
         engine.stop()
-        if engine.inputNode.isVoiceProcessingEnabled {
-            try? engine.inputNode.setVoiceProcessingEnabled(false)
-        }
     }
 }

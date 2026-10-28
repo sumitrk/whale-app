@@ -62,7 +62,7 @@ final class MeetingSession {
             transcriber: BuiltInUtteranceTranscriber(modelID: modelID),
             segmenterConfig: Self.segmenterConfig(for: language),
             refreshInterval: language == .english ? 2 : 3,
-            echoCancellation: true
+            echoCancellation: OutputRoute.current.needsEchoCancellation
         ) { [weak self] event in
             await self?.handle(event)
         }
