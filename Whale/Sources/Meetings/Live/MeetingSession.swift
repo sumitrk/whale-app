@@ -26,6 +26,7 @@ final class MeetingSession {
     /// Starts recording a meeting. Throws if the language's model isn't ready to use.
     func start(
         title: String,
+        hasPlaceholderTitle: Bool = false,
         calendarEventID: String? = nil,
         attendees: [String] = [],
         language: MeetingLanguage,
@@ -44,7 +45,8 @@ final class MeetingSession {
             calendarEventID: calendarEventID,
             attendees: attendees,
             language: language,
-            meetCode: meetCode
+            meetCode: meetCode,
+            hasPlaceholderTitle: hasPlaceholderTitle
         )
         store.save(meeting)
         self.meeting = meeting
@@ -109,6 +111,11 @@ final class MeetingSession {
             meeting.meetCode = code
             changed = true
         }
+        if meeting.hasPlaceholderTitle == true, let title = snapshot.title, !title.isEmpty, title != snapshot.code {
+            meeting.title = title
+            meeting.hasPlaceholderTitle = false
+            changed = true
+        }
         let others = snapshot.participants.filter { !SpeakerTimeline.selfNames.contains($0.lowercased()) }
         if meeting.attendees.isEmpty, !others.isEmpty {
             meeting.attendees = others
@@ -123,6 +130,7 @@ final class MeetingSession {
     func rename(to title: String) {
         guard var meeting else { return }
         meeting.title = title
+        meeting.hasPlaceholderTitle = false
         store.save(meeting)
         self.meeting = meeting
     }

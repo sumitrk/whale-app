@@ -6,25 +6,21 @@ struct ComingUpCard: View {
     var body: some View {
         VStack(spacing: 0) {
             if days.isEmpty {
-                ContentUnavailableView(
-                    "Nothing coming up",
-                    systemImage: "calendar",
-                    description: Text("Meetings from your calendar for today and tomorrow show up here.")
-                )
-                .padding(.vertical, 24)
-                .frame(maxWidth: .infinity)
+                Label("No meetings on your calendar today or tomorrow", systemImage: "calendar")
+                    .font(MeetingsStyle.rowDetail)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 30)
+                    .padding(.vertical, 26)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 ForEach(days) { day in
                     ComingUpDayRow(day: day)
                     if day.id != days.last?.id {
-                        Divider().padding(.horizontal, 20)
+                        DashedDivider()
                     }
                 }
             }
         }
-        .background(.background, in: .rect(cornerRadius: MeetingsStyle.cardRadius))
-        .overlay {
-            RoundedRectangle(cornerRadius: MeetingsStyle.cardRadius).strokeBorder(.separator)
-        }
+        .meetingsCard()
     }
 }

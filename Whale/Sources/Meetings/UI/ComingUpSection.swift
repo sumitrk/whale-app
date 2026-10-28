@@ -5,9 +5,11 @@ struct ComingUpSection: View {
     @Environment(MeetingsController.self) private var controller
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 18) {
             Text("Coming up")
                 .font(MeetingsStyle.pageTitle)
+                .foregroundStyle(MeetingsStyle.ink)
+                .padding(.leading, 14)
                 .accessibilityAddTraits(.isHeader)
 
             switch controller.calendar.access {

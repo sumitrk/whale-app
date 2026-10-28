@@ -7,12 +7,13 @@ struct TentativeLineView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(line.track == .microphone ? "Me" : "Them")
-                .font(.headline)
+                .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(.tertiary)
-                .padding(.top, 14)
+                .padding(.top, 16)
             Text(line.text)
-                .foregroundStyle(.secondary)
-                .italic()
+                .font(MeetingsStyle.body)
+                .foregroundStyle(.tertiary)
+                .lineSpacing(4)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .accessibilityLabel("Still transcribing: \(line.text)")

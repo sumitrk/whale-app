@@ -35,10 +35,13 @@ struct MeetingTranscriptView: View {
                     }
                     Color.clear.frame(height: 1).id(TranscriptAnchor.bottom)
                 }
-                .padding(MeetingsStyle.pagePadding)
+                .padding(.horizontal, MeetingsStyle.pagePadding)
+                .padding(.top, 8)
+                .padding(.bottom, 120)
                 .frame(maxWidth: MeetingsStyle.contentWidth, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
+            .scrollContentBackground(.hidden)
             .onChange(of: lines.count) {
                 if isLive { scrollToBottom(proxy) }
             }

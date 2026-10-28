@@ -9,22 +9,21 @@ struct UpcomingMeetingRow: View {
     var body: some View {
         TimelineView(.everyMinute) { context in
             let isNow = meeting.isHappening(at: context.date)
-            HStack(alignment: .center, spacing: 12) {
-                RoundedRectangle(cornerRadius: 2)
+            HStack(alignment: .center, spacing: 14) {
+                RoundedRectangle(cornerRadius: 1.5)
                     .fill(meeting.calendarColor)
-                    .frame(width: 4)
-                VStack(alignment: .leading, spacing: 2) {
+                    .frame(width: 3)
+                VStack(alignment: .leading, spacing: 4) {
                     Text(meeting.title)
-                        .font(.title3)
+                        .font(.system(size: 18))
+                        .foregroundStyle(.primary)
                         .lineLimit(2)
                     UpcomingMeetingTime(meeting: meeting, isNow: isNow)
                 }
                 Spacer(minLength: 12)
                 if meeting.isStartable(at: context.date), !controller.session.isRecording {
                     Button("Start now", action: start)
-                        .buttonStyle(.borderedProminent)
-                        .buttonBorderShape(.capsule)
-                        .tint(.primary)
+                        .buttonStyle(InkCapsuleButtonStyle())
                 }
             }
             .fixedSize(horizontal: false, vertical: true)

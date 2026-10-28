@@ -16,7 +16,7 @@ final class AgentIntegrationTests: XCTestCase {
         }
         root = FileManager.default.temporaryDirectory.appending(path: "whale-agents-\(UUID().uuidString)")
         store = MeetingStore(root: root)
-        meeting = Meeting(title: "Pricing launch sync", startedAt: .now, endedAt: .now, attendees: ["Jay", "Aishwarya"], status: .ready)
+        meeting = Meeting(title: "Untitled meeting", startedAt: .now, endedAt: .now, attendees: ["Jay", "Aishwarya"], status: .ready, hasPlaceholderTitle: true)
         store.save(meeting)
         store.saveTranscript(MeetingTranscript(lines: [
             TranscriptLine(track: .system, start: 0, end: 4, text: "We're moving the pricing launch to the second week of March.", speakerName: "Jay"),
@@ -49,6 +49,11 @@ final class AgentIntegrationTests: XCTestCase {
         let markdown = try XCTUnwrap(store.summary(for: meeting.id)?.markdown)
         print("[\(provider.title) summary]\n\(markdown)")
         XCTAssertTrue(markdown.localizedStandardContains("March"))
+        XCTAssertFalse(markdown.lowercased().hasPrefix("title:"))
+        let named = try XCTUnwrap(store.meeting(id: meeting.id))
+        XCTAssertNotEqual(named.title, "Untitled meeting")
+        XCTAssertEqual(named.hasPlaceholderTitle, false)
+        meeting = named
         return markdown
     }
 

@@ -5,30 +5,34 @@ struct ComingUpDayRow: View {
     let day: ComingUpDay
 
     var body: some View {
-        HStack(alignment: .top, spacing: 24) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .top, spacing: 0) {
+            HStack(alignment: .top, spacing: 12) {
                 Text(day.date, format: .dateTime.day())
-                    .font(.system(size: 40, design: .serif))
+                    .font(MeetingsStyle.dayNumber)
+                    .foregroundStyle(MeetingsStyle.ink)
                 VStack(alignment: .leading, spacing: 0) {
-                    HStack(spacing: 4) {
+                    HStack(spacing: 6) {
                         Text(day.date, format: .dateTime.month(.wide))
                         if Calendar.current.isDateInToday(day.date) {
-                            Circle().fill(.red).frame(width: 6, height: 6)
+                            Circle().fill(.red.opacity(0.8)).frame(width: 6, height: 6)
                                 .accessibilityLabel("Today")
                         }
                     }
                     Text(day.date, format: .dateTime.weekday(.abbreviated))
                         .foregroundStyle(.secondary)
                 }
+                .font(MeetingsStyle.rowDetail)
+                .padding(.top, 8)
             }
-            .frame(width: 180, alignment: .leading)
+            .frame(width: 300, alignment: .leading)
 
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 22) {
                 ForEach(day.meetings) { meeting in
                     UpcomingMeetingRow(meeting: meeting)
                 }
             }
         }
-        .padding(20)
+        .padding(.horizontal, 30)
+        .padding(.vertical, 26)
     }
 }

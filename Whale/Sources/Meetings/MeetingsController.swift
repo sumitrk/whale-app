@@ -80,12 +80,13 @@ final class MeetingsController {
         }
         let call = meetCall.activeCall
         let event = upcoming ?? call?.code.flatMap(calendar.meeting(meetCode:))
-        let meetingTitle = event?.title ?? title ?? call?.title ?? "Meeting \(Date.now.formatted(date: .abbreviated, time: .shortened))"
+        let knownTitle = event?.title ?? title ?? call?.title
         let attendees = event?.attendees ?? call?.participants.filter { !SpeakerTimeline.selfNames.contains($0.lowercased()) } ?? []
         Task {
             do {
                 try await session.start(
-                    title: meetingTitle,
+                    title: knownTitle ?? "Untitled meeting",
+                    hasPlaceholderTitle: knownTitle == nil,
                     calendarEventID: event?.eventID,
                     attendees: attendees,
                     language: language ?? preferences.defaultLanguage,

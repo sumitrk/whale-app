@@ -6,21 +6,23 @@ struct RecordingBanner: View {
     let meeting: Meeting
 
     var body: some View {
-        HStack(spacing: 12) {
-            RecordingDot()
+        HStack(spacing: 14) {
+            RecordingBars()
             VStack(alignment: .leading, spacing: 2) {
-                Text(meeting.title).font(.headline)
+                Text(meeting.title).font(MeetingsStyle.rowTitle)
                 ElapsedTimeText(since: meeting.startedAt)
+                    .font(MeetingsStyle.rowDetail)
                     .foregroundStyle(.secondary)
             }
             Spacer()
             Button("Open", action: open)
+                .buttonStyle(OutlineCapsuleButtonStyle())
             Button("Stop", action: controller.stopRecording)
-                .buttonStyle(.borderedProminent)
-                .tint(MeetingsStyle.recording)
+                .buttonStyle(InkCapsuleButtonStyle())
         }
-        .padding(16)
-        .background(.red.opacity(0.08), in: .rect(cornerRadius: MeetingsStyle.cardRadius))
+        .padding(.horizontal, 22)
+        .padding(.vertical, 16)
+        .meetingsCard()
     }
 
     private func open() {

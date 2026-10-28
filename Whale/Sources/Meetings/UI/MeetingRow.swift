@@ -9,15 +9,16 @@ struct MeetingRow: View {
 
     var body: some View {
         Button(action: open) {
-            HStack(spacing: 14) {
+            HStack(spacing: 18) {
                 MeetingTile(title: meeting.title)
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 3) {
                     Text(meeting.title)
-                        .font(.title3)
+                        .font(MeetingsStyle.rowTitle)
                         .foregroundStyle(.primary)
                         .lineLimit(1)
                     if let attendees = meeting.attendeeSummary {
                         Text(attendees)
+                            .font(MeetingsStyle.rowDetail)
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
                     }
@@ -25,13 +26,14 @@ struct MeetingRow: View {
                 Spacer()
                 MeetingRowStatus(meeting: meeting)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
             .contentShape(.rect)
-            .background(isHovered ? Color.primary.opacity(0.05) : .clear, in: .rect(cornerRadius: MeetingsStyle.rowRadius))
+            .background(isHovered ? MeetingsStyle.wash : .clear, in: .rect(cornerRadius: MeetingsStyle.rowRadius))
         }
         .buttonStyle(.plain)
         .onHover { isHovered = $0 }
+        .accessibilityLabel(meeting.title)
         .contextMenu {
             Button("Delete meeting", systemImage: "trash", role: .destructive, action: confirmDelete)
         }

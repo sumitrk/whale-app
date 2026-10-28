@@ -9,21 +9,22 @@ struct TranscriptLineView: View {
             if showsSpeaker {
                 HStack(spacing: 8) {
                     Text(line.speakerLabel)
-                        .font(.headline)
-                        .foregroundStyle(line.track == .microphone ? Color.accentColor : .primary)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(line.track == .microphone ? MeetingsStyle.live : .primary)
                     Text(MeetingToolbox.clock(line.start))
-                        .font(.callout)
+                        .font(.system(size: 13))
                         .foregroundStyle(.tertiary)
                         .monospacedDigit()
                 }
-                .padding(.top, 14)
+                .padding(.top, 16)
             }
             Text(line.text)
-                .font(.body)
-                .lineSpacing(3)
+                .font(MeetingsStyle.body)
+                .foregroundStyle(MeetingsStyle.ink)
+                .lineSpacing(4)
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.bottom, 4)
+        .padding(.bottom, 2)
     }
 }

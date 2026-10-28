@@ -10,10 +10,11 @@ struct ChatMessageView: View {
             HStack {
                 Spacer(minLength: 60)
                 Text(message.text)
+                    .font(MeetingsStyle.body)
                     .textSelection(.enabled)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 10)
-                    .background(.quaternary, in: .rect(cornerRadius: 16))
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 12)
+                    .background(MeetingsStyle.wash, in: .rect(cornerRadius: 16))
             }
         case .assistant:
             VStack(alignment: .leading, spacing: 8) {

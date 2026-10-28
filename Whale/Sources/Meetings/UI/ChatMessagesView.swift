@@ -9,6 +9,7 @@ struct ChatMessagesView: View {
                 LazyVStack(alignment: .leading, spacing: 16) {
                     if chat.messages.isEmpty {
                         Text("Ask anything: what was decided, who owns what, what someone said last week.")
+                            .font(MeetingsStyle.body)
                             .foregroundStyle(.secondary)
                             .padding(.top, 8)
                     }
@@ -22,7 +23,8 @@ struct ChatMessagesView: View {
                             .textSelection(.enabled)
                     }
                 }
-                .padding(20)
+                .padding(.horizontal, 26)
+                .padding(.vertical, 16)
             }
             .onChange(of: chat.messages.last?.text) {
                 if let last = chat.messages.last?.id {

@@ -21,11 +21,16 @@ struct MeetingLanguageMenu: View {
                 }
             }
         } label: {
-            Label(meeting.language.title, systemImage: "character.bubble")
+            Label(meeting.language.title, systemImage: "globe")
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .overlay { Capsule().strokeBorder(MeetingsStyle.hairline) }
+                .contentShape(.capsule)
         }
         .menuStyle(.button)
-        .buttonStyle(.bordered)
-        .buttonBorderShape(.capsule)
+        .buttonStyle(.plain)
+        .menuIndicator(.hidden)
         .fixedSize()
         .disabled(meeting.status != .ready)
         .help("The language this meeting was transcribed in")

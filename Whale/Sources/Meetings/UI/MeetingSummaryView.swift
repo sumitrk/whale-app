@@ -45,10 +45,13 @@ struct MeetingSummaryView: View {
                     ContentUnavailableView("Summary comes after the meeting", systemImage: "hourglass")
                 }
             }
-            .padding(MeetingsStyle.pagePadding)
+            .padding(.horizontal, MeetingsStyle.pagePadding)
+            .padding(.top, 8)
+            .padding(.bottom, 120)
             .frame(maxWidth: MeetingsStyle.contentWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .scrollContentBackground(.hidden)
         .task(id: SummaryReloadKey(meetingID: meeting.id, isRunning: isRunning)) {
             summary = controller.store.summary(for: meeting.id)
             templateID = templateID ?? summary?.templateID ?? controller.aiSettings.defaultTemplateID

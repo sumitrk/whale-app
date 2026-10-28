@@ -12,6 +12,9 @@ struct Meeting: Codable, Identifiable, Hashable, Sendable {
     var status: MeetingStatus
     /// The Google Meet code (`abc-defg-hij`) when the Meet extension reported one.
     var meetCode: String?
+    /// True while the title is Whale's stand-in rather than the calendar's or the user's, so
+    /// the summary may name the meeting.
+    var hasPlaceholderTitle: Bool?
 
     init(
         id: UUID = UUID(),
@@ -22,7 +25,8 @@ struct Meeting: Codable, Identifiable, Hashable, Sendable {
         attendees: [String] = [],
         language: MeetingLanguage = .english,
         status: MeetingStatus = .recording,
-        meetCode: String? = nil
+        meetCode: String? = nil,
+        hasPlaceholderTitle: Bool? = nil
     ) {
         self.id = id
         self.title = title
@@ -33,6 +37,7 @@ struct Meeting: Codable, Identifiable, Hashable, Sendable {
         self.language = language
         self.status = status
         self.meetCode = meetCode
+        self.hasPlaceholderTitle = hasPlaceholderTitle
     }
 
     var duration: TimeInterval? {

@@ -16,15 +16,12 @@ struct ConnectCalendarCard: View {
                 Button("Open Privacy settings", action: openPrivacySettings)
             } else {
                 Button("Connect calendar", action: connect)
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(InkCapsuleButtonStyle())
             }
         }
-        .padding(20)
+        .padding(28)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background, in: .rect(cornerRadius: MeetingsStyle.cardRadius))
-        .overlay {
-            RoundedRectangle(cornerRadius: MeetingsStyle.cardRadius).strokeBorder(.separator)
-        }
+        .meetingsCard()
     }
 
     private func connect() {

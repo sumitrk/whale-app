@@ -52,10 +52,15 @@ final class SummaryGenerator {
                 case .text(let whole): text = whole
                 case .toolUse, .session: continue
                 }
-                drafts[meetingID] = text
+                drafts[meetingID] = MeetingPrompts.splitTitle(from: text).notes
             }
-            let markdown = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            let (title, markdown) = MeetingPrompts.splitTitle(from: text.trimmingCharacters(in: .whitespacesAndNewlines))
             guard !markdown.isEmpty else { throw AgentError.empty }
+            if let title, var named = store.meeting(id: meetingID), named.hasPlaceholderTitle == true {
+                named.title = title
+                named.hasPlaceholderTitle = false
+                store.save(named)
+            }
             store.saveSummary(MeetingSummary(
                 markdown: markdown,
                 templateID: template.id,

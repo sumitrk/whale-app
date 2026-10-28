@@ -6,18 +6,22 @@ struct MeetingsHomeView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
+            VStack(alignment: .leading, spacing: 40) {
                 if let meeting = controller.session.meeting {
                     RecordingBanner(meeting: meeting)
                 }
                 ComingUpSection()
                 RecordedMeetingsSection()
             }
-            .padding(MeetingsStyle.pagePadding)
+            .padding(.horizontal, MeetingsStyle.pagePadding)
+            .padding(.top, 12)
+            .padding(.bottom, 120)
             .frame(maxWidth: MeetingsStyle.contentWidth)
             .frame(maxWidth: .infinity)
         }
-        .navigationTitle("Meetings")
+        .scrollContentBackground(.hidden)
+        .background(MeetingsStyle.canvas)
+        .navigationTitle("")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 RecordNowButton()

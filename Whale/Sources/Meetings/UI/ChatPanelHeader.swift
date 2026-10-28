@@ -1,21 +1,16 @@
 import SwiftUI
 
+/// What the chat is about, and new chat and close, along the top of the panel.
 struct ChatPanelHeader: View {
     @Environment(MeetingsController.self) private var controller
     let chat: ChatSession
     let close: () -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
-            ProviderMenu()
-            if let scope = chat.scopeID.flatMap(controller.store.meeting(id:)) {
-                Text("About \(scope.title)")
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-            } else {
-                Text("About all your meetings")
-                    .foregroundStyle(.secondary)
-            }
+        HStack(spacing: 16) {
+            Label(scopeTitle, systemImage: chat.scopeID == nil ? "rectangle.stack" : "text.alignleft")
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
             Spacer()
             Button("New chat", systemImage: "square.and.pencil", action: chat.clear)
                 .labelStyle(.iconOnly)
@@ -24,8 +19,14 @@ struct ChatPanelHeader: View {
                 .labelStyle(.iconOnly)
                 .help("Close chat")
         }
+        .font(.system(size: 16))
         .buttonStyle(.borderless)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        .padding(.horizontal, 26)
+        .padding(.top, 20)
+        .padding(.bottom, 6)
+    }
+
+    private var scopeTitle: String {
+        chat.scopeID.flatMap(controller.store.meeting(id:))?.title ?? "All meetings"
     }
 }

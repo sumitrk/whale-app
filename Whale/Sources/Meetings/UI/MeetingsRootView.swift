@@ -16,7 +16,9 @@ struct MeetingsRootView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             ChatDock(scopeID: controller.navigation.path.last)
         }
-        .frame(minWidth: 640, minHeight: 560)
+        .background(MeetingsStyle.canvas)
+        .windowToolbarBackgroundHidden()
+        .frame(minWidth: 720, minHeight: 600)
         .alert("Meetings", isPresented: alertBinding) {
             Button("OK", role: .cancel) { controller.alert = nil }
         } message: {

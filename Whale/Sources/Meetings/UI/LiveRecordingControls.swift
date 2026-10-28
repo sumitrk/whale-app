@@ -5,12 +5,13 @@ struct LiveRecordingControls: View {
     let meeting: Meeting
 
     var body: some View {
-        HStack(spacing: 10) {
-            RecordingDot()
+        HStack(spacing: 12) {
+            RecordingBars()
             ElapsedTimeText(since: meeting.startedAt)
-            Button("Stop", systemImage: "stop.fill", action: controller.stopRecording)
-                .buttonStyle(.borderedProminent)
-                .tint(MeetingsStyle.recording)
+                .font(MeetingsStyle.rowDetail)
+                .foregroundStyle(.secondary)
+            Button("Stop", action: controller.stopRecording)
+                .buttonStyle(InkCapsuleButtonStyle())
                 .disabled(controller.session.isStopping)
         }
     }
