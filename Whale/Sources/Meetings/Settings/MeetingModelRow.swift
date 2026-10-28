@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A meeting language's transcription model: ready, or a button to download it.
+/// The meeting model's download, shown until it's on this Mac.
 struct MeetingModelRow: View {
     @ObservedObject private var models = TranscriptionModelStore.shared
     let language: MeetingLanguage
@@ -8,7 +8,7 @@ struct MeetingModelRow: View {
     var body: some View {
         let descriptor = language.modelID.descriptor
         SettingsRow(
-            LocalizedStringKey("\(language.title) model"),
+            LocalizedStringKey("\(language.title) isn't downloaded"),
             subtitle: LocalizedStringKey(descriptor.detail)
         ) {
             switch models.installState(for: language.modelID) {

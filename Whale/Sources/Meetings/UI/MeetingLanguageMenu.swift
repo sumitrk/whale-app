@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The meeting's language. Changing it on a finished meeting transcribes it again from the
-/// saved audio with the other model.
+/// The model the meeting was transcribed with. Changing it on a finished meeting transcribes
+/// it again from the saved audio.
 struct MeetingLanguageMenu: View {
     @Environment(MeetingsController.self) private var controller
     @State private var pendingLanguage: MeetingLanguage?
@@ -21,7 +21,7 @@ struct MeetingLanguageMenu: View {
                 }
             }
         } label: {
-            Label(meeting.language.title, systemImage: "globe")
+            Label(meeting.language.title, systemImage: "waveform")
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
@@ -33,15 +33,15 @@ struct MeetingLanguageMenu: View {
         .menuIndicator(.hidden)
         .fixedSize()
         .disabled(meeting.status != .ready)
-        .help("The language this meeting was transcribed in")
+        .help("The model this meeting was transcribed with")
         .confirmationDialog(
-            "Transcribe again in \(pendingLanguage?.title ?? "")?",
+            "Transcribe again with \(pendingLanguage?.title ?? "")?",
             isPresented: isConfirming,
             presenting: pendingLanguage
         ) { language in
             Button("Transcribe again") { controller.retranscribe(meeting.id, language: language) }
         } message: { language in
-            Text("Whale replaces this transcript with a new one from the recording, using the \(language.title) model. The summary stays until you summarise again.")
+            Text("Whale replaces this transcript with a new one from the recording, using \(language.title). The summary stays until you summarise again.")
         }
     }
 
@@ -49,7 +49,7 @@ struct MeetingLanguageMenu: View {
         Binding { pendingLanguage != nil } set: { if !$0 { pendingLanguage = nil } }
     }
 
-    /// Picking the current language transcribes the meeting again with the same model.
+    /// Picking the current model transcribes the meeting again with it.
     private func choose(_ language: MeetingLanguage) {
         pendingLanguage = language
     }

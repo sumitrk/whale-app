@@ -19,7 +19,7 @@ struct ModelsSettingsView: View {
 /// bring-your-own folder under its own header.
 struct ModelListSections: View {
     var body: some View {
-        SettingsSection {
+        SettingsSection("Dictation", footer: "The model Whale types with. Meetings choose their own in Settings > Meetings.") {
             ForEach(BuiltInModelCatalog.models(from: .bundled)) { model in
                 ModelRow(model: model)
             }

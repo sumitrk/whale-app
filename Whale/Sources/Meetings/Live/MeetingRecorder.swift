@@ -18,6 +18,7 @@ final class MeetingRecorder {
         segmenterConfig: SpeechSegmenterConfig,
         refreshInterval: TimeInterval,
         echoCancellation: Bool,
+        levelMeters: [MeetingTrack: MicLevelMeter] = [:],
         onEvent: @escaping @Sendable (LiveTranscriptEvent) async -> Void
     ) -> [MeetingTrack: Error] {
         let (stream, continuation) = AsyncStream<MeetingAudioChunk>.makeStream(bufferingPolicy: .bufferingNewest(400))
@@ -41,7 +42,10 @@ final class MeetingRecorder {
         }
 
         var failures: [MeetingTrack: Error] = [:]
-        let yield: @Sendable (MeetingAudioChunk) -> Void = { continuation.yield($0) }
+        let yield: @Sendable (MeetingAudioChunk) -> Void = { chunk in
+            levelMeters[chunk.track]?.record(AudioProcessing.level(of: chunk.samples))
+            continuation.yield(chunk)
+        }
         let system = SystemAudioCapture(onChunk: yield)
         do {
             try system.start()

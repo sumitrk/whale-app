@@ -5,11 +5,8 @@ struct LiveRecordingControls: View {
     let meeting: Meeting
 
     var body: some View {
-        HStack(spacing: 12) {
-            RecordingBars()
-            ElapsedTimeText(since: meeting.startedAt)
-                .font(MeetingsStyle.rowDetail)
-                .foregroundStyle(.secondary)
-        }
+        ElapsedTimeText(since: meeting.startedAt)
+            .font(MeetingsStyle.rowDetail)
+            .foregroundStyle(.secondary)
     }
 }

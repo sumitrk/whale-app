@@ -107,7 +107,7 @@ final class MeetingsController {
         session.echoCancellation = preferences.echoCancellation
         Task {
             do {
-                try await session.resume(meetingID)
+                try await session.resume(meetingID, language: preferences.defaultLanguage)
             } catch {
                 alert = error.localizedDescription
             }

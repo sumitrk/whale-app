@@ -7,10 +7,24 @@ import SwiftUI
 /// resting shape. While processing, the same bars blend into a sine wave travelling across them.
 /// One `Canvas` inside a `TimelineView` is a single cheap draw per frame — no per-bar views
 /// to diff, and nothing invalidated by the audio thread.
+///
+/// Meetings show the same bars over both of their tracks, following whichever is louder.
 struct RecordingBarsView: View {
-    let meter: MicLevelMeter?
+    let meters: [MicLevelMeter]
     let isProcessing: Bool
-    var isPaused = false
+    let isPaused: Bool
+    let color: Color
+
+    init(meter: MicLevelMeter?, isProcessing: Bool, isPaused: Bool = false) {
+        self.init(meters: meter.map { [$0] } ?? [], isProcessing: isProcessing, isPaused: isPaused)
+    }
+
+    init(meters: [MicLevelMeter], isProcessing: Bool = false, isPaused: Bool = false, color: Color = .white.opacity(0.9)) {
+        self.meters = meters
+        self.isProcessing = isProcessing
+        self.isPaused = isPaused
+        self.color = color
+    }
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var envelope = LevelEnvelope()
@@ -31,7 +45,7 @@ struct RecordingBarsView: View {
         TimelineView(.animation(minimumInterval: nil, paused: isPaused)) { timeline in
             Canvas { context, size in
                 let time = timeline.date.timeIntervalSinceReferenceDate
-                let level = envelope.next(target: Double(meter?.current ?? 0), at: time)
+                let level = envelope.next(target: Double(meters.map(\.current).max() ?? 0), at: time)
                 let processing = blend.next(target: isProcessing ? 1 : 0, at: time)
                 draw(level: level, processing: processing, time: time, in: &context, size: size)
             }
@@ -59,7 +73,7 @@ struct RecordingBarsView: View {
 
             let x = Double(index) * (Self.barWidth + Self.spacing)
             let rect = CGRect(x: x, y: (size.height - height) / 2, width: Self.barWidth, height: height)
-            context.fill(Capsule().path(in: rect), with: .color(.white.opacity(0.9)))
+            context.fill(Capsule().path(in: rect), with: .color(color))
         }
     }
 }

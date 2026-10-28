@@ -20,6 +20,8 @@ final class MeetingSession {
     @ObservationIgnored private var partOffset: TimeInterval = 0
     /// Whether to take the call's echo out of the microphone (Settings > Meetings).
     @ObservationIgnored var echoCancellation = true
+    /// Each track's latest level, for the recording bars. The same meters for every recording.
+    @ObservationIgnored let levelMeters = Dictionary(uniqueKeysWithValues: MeetingTrack.allCases.map { ($0, MicLevelMeter()) })
 
     init(store: MeetingStore) {
         self.store = store
@@ -49,9 +51,11 @@ final class MeetingSession {
     }
 
     /// Records more of a meeting that was stopped: new audio goes into a further part, and its
-    /// lines land after the ones already there.
-    func resume(_ meetingID: UUID) async throws {
+    /// lines land after the ones already there. The new part runs on `language`, the model
+    /// chosen in Settings now, rather than the one the meeting started with.
+    func resume(_ meetingID: UUID, language: MeetingLanguage) async throws {
         guard meeting == nil, var meeting = store.meeting(id: meetingID) else { return }
+        meeting.language = language
         let offset = max(Date.now.timeIntervalSince(meeting.startedAt), (meeting.recordingParts.last ?? 0) + 1)
         meeting.recordingOffsets = meeting.recordingParts + [offset]
         meeting.endedAt = nil
@@ -88,7 +92,8 @@ final class MeetingSession {
             transcriber: BuiltInUtteranceTranscriber(modelID: modelID),
             segmenterConfig: Self.segmenterConfig(for: meeting.language),
             refreshInterval: meeting.language == .english ? 2 : 3,
-            echoCancellation: echoCancellation
+            echoCancellation: echoCancellation,
+            levelMeters: levelMeters
         ) { [weak self] event in
             await self?.handle(event)
         }
@@ -111,6 +116,7 @@ final class MeetingSession {
 
         await recorder?.stop()
         recorder = nil
+        levelMeters.values.forEach { $0.reset() }
         speakers.close(at: .now)
 
         meeting.status = .ready

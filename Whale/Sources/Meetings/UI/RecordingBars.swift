@@ -1,22 +1,12 @@
 import SwiftUI
 
-/// Three bars that bob while a meeting records, the way Granola's mic button does.
+/// The HUD's bars, following the live meeting's audio: your microphone and the call, whichever
+/// is louder.
 struct RecordingBars: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(MeetingsController.self) private var controller
     var color: Color = MeetingsStyle.recording
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 12, paused: reduceMotion)) { context in
-            let t = context.date.timeIntervalSinceReferenceDate
-            HStack(spacing: 3) {
-                ForEach(0..<3) { index in
-                    Capsule()
-                        .fill(color)
-                        .frame(width: 3.5, height: reduceMotion ? 12 : 6 + 12 * abs(sin(t * 3 + Double(index) * 1.1)))
-                }
-            }
-            .frame(width: 20, height: 20)
-        }
-        .accessibilityLabel("Recording")
+        RecordingBarsView(meters: Array(controller.session.levelMeters.values), color: color)
     }
 }

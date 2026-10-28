@@ -53,16 +53,16 @@ struct MeetingsSettingsView: View {
                 )
             }
 
-            SettingsSection("Transcription", footer: "Change a recorded meeting's language from its page to transcribe it again with the other model.") {
+            SettingsSection("Transcription", footer: "Used from the next recording, including when you record more of a meeting. To redo a recorded meeting with another model, change it from the meeting's page.") {
                 SettingsPickerRow(
-                    "Language",
-                    subtitle: "What new meetings are transcribed in.",
-                    icon: SettingsRowIcon("character.bubble.fill", .settingsBlue),
+                    "Model",
+                    subtitle: LocalizedStringKey(preferences.defaultLanguage.detail),
+                    icon: SettingsRowIcon("waveform", .settingsBlue),
                     selection: $preferences.defaultLanguage,
                     choices: MeetingLanguage.allCases.map { .option($0.title, $0) }
                 )
-                ForEach(MeetingLanguage.allCases) { language in
-                    MeetingModelRow(language: language)
+                if models.installState(for: preferences.defaultLanguage.modelID) != .ready {
+                    MeetingModelRow(language: preferences.defaultLanguage)
                 }
             }
 
