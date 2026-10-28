@@ -45,9 +45,9 @@ struct MeetingsSettingsView: View {
                 )
             }
 
-            SettingsSection("Echo", footer: "On laptop speakers your microphone hears the call. Cancelling it keeps the other side out of your lines, but macOS briefly drops playback when recording starts and stops. With headphones or AirPods it's never needed.") {
+            SettingsSection("Echo", footer: "On laptop speakers your microphone hears the call. Whale takes it back out, so the other side doesn't show up in your lines. It runs in software and doesn't touch your audio devices.") {
                 SettingsToggleRow(
-                    "Cancel echo on speakers",
+                    "Remove the call's echo from my mic",
                     icon: SettingsRowIcon("speaker.wave.2.fill", .settingsTeal),
                     isOn: $preferences.echoCancellation
                 )

@@ -18,7 +18,7 @@ final class MeetingSession {
     @ObservationIgnored var onFinished: ((Meeting) -> Void)?
     /// Where the part being recorded starts, in seconds from the meeting's start.
     @ObservationIgnored private var partOffset: TimeInterval = 0
-    /// Whether to cancel echo when the call plays through speakers (Settings > Meetings).
+    /// Whether to take the call's echo out of the microphone (Settings > Meetings).
     @ObservationIgnored var echoCancellation = true
 
     init(store: MeetingStore) {
@@ -88,7 +88,7 @@ final class MeetingSession {
             transcriber: BuiltInUtteranceTranscriber(modelID: modelID),
             segmenterConfig: Self.segmenterConfig(for: meeting.language),
             refreshInterval: meeting.language == .english ? 2 : 3,
-            echoCancellation: echoCancellation && OutputRoute.current.needsEchoCancellation
+            echoCancellation: echoCancellation
         ) { [weak self] event in
             await self?.handle(event)
         }

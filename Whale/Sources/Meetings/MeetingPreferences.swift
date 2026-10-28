@@ -10,8 +10,7 @@ final class MeetingPreferences {
     var reminderLeadMinutes: Int { didSet { defaults.set(reminderLeadMinutes, forKey: "meetings.reminderLead") } }
     var detectCalls: Bool { didSet { defaults.set(detectCalls, forKey: "meetings.detectCalls") } }
     var defaultLanguage: MeetingLanguage { didSet { defaults.set(defaultLanguage.rawValue, forKey: "meetings.language") } }
-    /// Cancel the call's echo in the microphone when it plays through speakers. Costs a brief
-    /// drop-out in playback when recording starts and stops.
+    /// Take the call's echo out of the microphone, for calls on speakers.
     var echoCancellation: Bool { didSet { defaults.set(echoCancellation, forKey: "meetings.echoCancellation") } }
 
     @ObservationIgnored private let defaults: UserDefaults

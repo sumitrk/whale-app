@@ -22,6 +22,7 @@ final class MeetingRecorder {
     ) -> [MeetingTrack: Error] {
         let (stream, continuation) = AsyncStream<MeetingAudioChunk>.makeStream(bufferingPolicy: .bufferingNewest(400))
         self.continuation = continuation
+        let echoCanceller = echoCancellation ? EchoCanceller() : nil
         for track in MeetingTrack.allCases {
             let live = LiveTrackTranscriber(
                 track: track,
@@ -30,7 +31,7 @@ final class MeetingRecorder {
                 refreshInterval: refreshInterval,
                 onEvent: onEvent
             )
-            pipelines[track] = TrackPipeline(track: track, fileURL: folder.audioURL(for: track, part: part), transcriber: live)
+            pipelines[track] = TrackPipeline(track: track, fileURL: folder.audioURL(for: track, part: part), transcriber: live, echoCanceller: echoCanceller)
         }
         let pipelines = pipelines
         feedTask = Task.detached(priority: .userInitiated) {
@@ -50,7 +51,7 @@ final class MeetingRecorder {
         }
         let microphone = MicrophoneCapture(onChunk: yield)
         do {
-            try microphone.start(echoCancellation: echoCancellation)
+            try microphone.start()
             self.microphone = microphone
         } catch {
             failures[.microphone] = error

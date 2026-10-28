@@ -1,0 +1,6 @@
+module WhaleAEC {
+    header "whale_aec.h"
+    link "whale_webrtc_aec"
+    link "c++"
+    export *
+}
