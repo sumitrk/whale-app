@@ -6,13 +6,7 @@ struct MarkdownText: View {
     let markdown: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            ForEach(MarkdownBlock.parse(markdown)) { block in
-                MarkdownBlockView(block: block)
-            }
-        }
-        .textSelection(.enabled)
-        .padding(.leading, 30)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        SelectableText(text: MarkdownAttributedText.make(markdown))
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

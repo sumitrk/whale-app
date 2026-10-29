@@ -33,7 +33,8 @@ enum MeetingsStyle {
     static let ink = Color(nsColor: inkColor)
     static let inkColor = dynamicColor(light: NSColor(red: 0.25, green: 0.25, blue: 0.23, alpha: 1), dark: NSColor(white: 0.88, alpha: 1))
     /// "Now · 17:00 – 18:00".
-    static let live = dynamic(light: NSColor(red: 0.40, green: 0.45, blue: 0.10, alpha: 1), dark: NSColor(red: 0.70, green: 0.80, blue: 0.35, alpha: 1))
+    static let live = Color(nsColor: liveColor)
+    static let liveColor = dynamicColor(light: NSColor(red: 0.40, green: 0.45, blue: 0.10, alpha: 1), dark: NSColor(red: 0.70, green: 0.80, blue: 0.35, alpha: 1))
     static let recording = Color.red
     /// The bars beside the chat bar while recording, green like Granola's.
     static let liveBars = Color(red: 0.45, green: 0.72, blue: 0.20)

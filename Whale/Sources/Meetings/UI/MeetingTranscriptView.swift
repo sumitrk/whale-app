@@ -13,7 +13,7 @@ struct MeetingTranscriptView: View {
 
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: 0) {
                     if isLive {
                         ForEach(controller.session.warnings, id: \.self) { warning in
                             Label(warning, systemImage: "exclamationmark.triangle")
@@ -23,15 +23,9 @@ struct MeetingTranscriptView: View {
                     }
                     if lines.isEmpty, tentative.isEmpty {
                         TranscriptEmptyState(isLive: isLive)
-                    }
-                    ForEach(Array(lines.enumerated()), id: \.element.id) { index, line in
-                        TranscriptLineView(
-                            line: line,
-                            showsSpeaker: index == 0 || lines[index - 1].speakerLabel != line.speakerLabel
-                        )
-                    }
-                    ForEach(tentative, id: \.self) { line in
-                        TentativeLineView(line: line)
+                    } else {
+                        SelectableText(text: TranscriptText.make(lines: lines, tentative: tentative))
+                            .padding(.top, 16)
                     }
                     Color.clear.frame(height: 1).id(TranscriptAnchor.bottom)
                 }
