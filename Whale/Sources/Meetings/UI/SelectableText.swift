@@ -9,7 +9,7 @@ struct SelectableText: NSViewRepresentable {
     let text: NSAttributedString
 
     func makeNSView(context: Context) -> NSTextView {
-        // TextKit 1, so sizeThatFits can measure with the view's own layout manager.
+        // TextKit 1, for TextOnlyHighlightLayoutManager. The container follows the view's width.
         let storage = NSTextStorage()
         let layout = TextOnlyHighlightLayoutManager()
         storage.addLayoutManager(layout)
@@ -40,11 +40,13 @@ struct SelectableText: NSViewRepresentable {
         view.selectedRanges = kept.isEmpty ? [NSValue(range: NSRange(location: length, length: 0))] : kept.map(NSValue.init(range:))
     }
 
+    func makeCoordinator() -> TextHeightMeasurer {
+        TextHeightMeasurer()
+    }
+
     func sizeThatFits(_ proposal: ProposedViewSize, nsView view: NSTextView, context: Context) -> CGSize? {
-        guard let container = view.textContainer, let layout = view.layoutManager else { return nil }
-        let width = proposal.width ?? MeetingsStyle.contentWidth
-        container.size = NSSize(width: width, height: .greatestFiniteMagnitude)
-        layout.ensureLayout(for: container)
-        return CGSize(width: width, height: ceil(layout.usedRect(for: container).height))
+        var width = proposal.width ?? MeetingsStyle.contentWidth
+        if !width.isFinite { width = MeetingsStyle.contentWidth }
+        return CGSize(width: width, height: context.coordinator.height(of: text, width: width))
     }
 }
