@@ -41,8 +41,10 @@ struct MeetingSummaryView: View {
                         systemImage: "text.badge.star",
                         description: Text("Summarise uses \(controller.aiSettings.provider.title) with the template you pick.")
                     )
+                    .frame(maxWidth: .infinity)
                 } else {
                     ContentUnavailableView("Summary comes after the meeting", systemImage: "hourglass")
+                        .frame(maxWidth: .infinity)
                 }
             }
             .padding(.horizontal, MeetingsStyle.pagePadding)
