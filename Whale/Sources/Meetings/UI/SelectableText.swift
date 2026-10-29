@@ -11,7 +11,7 @@ struct SelectableText: NSViewRepresentable {
     func makeNSView(context: Context) -> NSTextView {
         // TextKit 1, so sizeThatFits can measure with the view's own layout manager.
         let storage = NSTextStorage()
-        let layout = NSLayoutManager()
+        let layout = TextOnlyHighlightLayoutManager()
         storage.addLayoutManager(layout)
         let container = NSTextContainer(size: NSSize(width: 0, height: CGFloat.greatestFiniteMagnitude))
         container.lineFragmentPadding = 0

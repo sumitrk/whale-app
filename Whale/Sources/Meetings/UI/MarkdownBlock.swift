@@ -6,6 +6,13 @@ struct MarkdownBlock: Identifiable, Equatable {
         case bullet(depth: Int)
         case numbered(marker: String, depth: Int)
         case paragraph
+
+        var isListItem: Bool {
+            switch self {
+            case .bullet, .numbered: true
+            case .heading, .paragraph: false
+            }
+        }
     }
 
     let id: Int

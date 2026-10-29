@@ -111,6 +111,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         let meetings = MeetingsController.shared
         meetings.openWindow = { MeetingsWindowController.shared.show(controller: meetings) }
+        MeetingsHotKey.register { meetings.openWindow?() }
         meetings.start()
     }
 

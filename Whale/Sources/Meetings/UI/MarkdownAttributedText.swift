@@ -10,13 +10,16 @@ enum MarkdownAttributedText {
 
     static func make(_ markdown: String) -> NSAttributedString {
         let result = NSMutableAttributedString()
+        var previous: MarkdownBlock.Kind?
         for block in MarkdownBlock.parse(markdown) {
             let isFirst = result.length == 0
             if !isFirst {
                 result.append(NSAttributedString(string: "\n"))
             }
             let style = NSMutableParagraphStyle()
-            style.paragraphSpacingBefore = isFirst ? 0 : 12
+            // List items sit closer to each other than to the blocks around them.
+            style.paragraphSpacingBefore = isFirst ? 0 : (block.kind.isListItem && previous?.isListItem == true ? 6 : 12)
+            previous = block.kind
             switch block.kind {
             case .heading:
                 style.paragraphSpacingBefore += isFirst ? 0 : 18
@@ -44,13 +47,15 @@ enum MarkdownAttributedText {
         style.tabStops = [NSTextTab(textAlignment: .center, location: start + 6), NSTextTab(textAlignment: .left, location: start + 24)]
         style.headIndent = start + 24
         result.append(marker(symbol, color: .secondaryLabelColor, style: style))
-        result.append(inline(text, font: .systemFont(ofSize: 14), style: style))
+        result.append(inline(text, font: .systemFont(ofSize: 15), style: style))
     }
 
     /// "\t#\t": the first tab places the mark, the second lines the text up with the column.
+    /// Marks still copy, but the selection highlight leaves them out.
     private static func marker(_ symbol: String, color: NSColor, style: NSParagraphStyle) -> NSAttributedString {
         NSAttributedString(string: "\t\(symbol)\t", attributes: [
             .font: NSFont.systemFont(ofSize: 14),
+            .unhighlighted: true,
             .foregroundColor: color,
             .paragraphStyle: style,
         ])
