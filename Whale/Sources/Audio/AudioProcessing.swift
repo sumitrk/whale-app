@@ -93,6 +93,14 @@ enum AudioProcessing {
     /// A recording whose `speechPeak` stays below this is treated as silence.
     static let speechThreshold: Float = 0.18
 
+    /// True when the microphone delivered buffers holding nothing but exact zeros. A working
+    /// mic always has a noise floor, so this means macOS is feeding silence in place of the
+    /// mic: access was withdrawn, or the running app's bundle is gone from disk (an Xcode
+    /// DerivedData clean does that to a debug build).
+    static func isDigitalSilence(_ samples: [Float]) -> Bool {
+        !samples.isEmpty && samples.allSatisfy { $0 == 0 }
+    }
+
     // MARK: - Resampling and mixing
 
     /// Linear interpolation; enough for speech going to a 16 kHz model.

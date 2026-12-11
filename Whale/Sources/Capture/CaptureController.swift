@@ -225,8 +225,15 @@ final class CaptureController: ObservableObject {
             DiagnosticLog.log(
                 "[Capture] Stopped. captured=\(recording.capturedSampleCount16k) written=\(recording.writtenSampleCount16k) " +
                 "padded=\(recording.wasPaddedForASR) bluetooth=\(recording.isBluetoothInput) " +
-                "peak=\(String(format: "%.2f", recording.microphonePeak))"
+                "peak=\(String(format: "%.2f", recording.microphonePeak)) " +
+                "zeros=\(recording.microphoneSentOnlyZeros)"
             )
+
+            // Exact zeros aren't a quiet room: macOS is withholding the microphone. Say so,
+            // instead of passing it off as "Nothing heard".
+            if !run.intent.capturesSystemAudio, recording.microphoneSentOnlyZeros {
+                throw RecorderError.microphoneSilent
+            }
 
             // A tap, or a recording with no speech in it: transcribing it only invites the model
             // to hallucinate something to type.

@@ -240,6 +240,21 @@ final class CaptureControllerTests: XCTestCase {
         XCTAssertEqual(entry.error, "Nothing heard")
     }
 
+    func testMicrophoneSendingOnlyZerosIsReportedAsAnError() async throws {
+        recorder.microphonePeak = 0
+        recorder.microphoneSentOnlyZeros = true
+        await capture.start(.dictation)
+        recorder.becomeReady()
+        capture.release(.dictation)
+        await waitUntilIdle()
+
+        let message = try XCTUnwrap(RecorderError.microphoneSilent.errorDescription)
+        XCTAssertTrue(delivered.isEmpty)
+        XCTAssertEqual(hud.events.last, .failed(message))
+        XCTAssertEqual(history.finalized.first?.outcome, .failed)
+        XCTAssertEqual(history.finalized.first?.error, message)
+    }
+
     func testTooShortDictationIsNotTranscribed() async throws {
         recorder.capturedSamples = 3_200
         await capture.start(.dictation)
@@ -381,6 +396,7 @@ private final class FakeRecorder: CaptureRecorder {
     var capturedSystemAudio = false
     var capturedSamples = 32_000
     var microphonePeak: Float = 1
+    var microphoneSentOnlyZeros = false
 
     func startRecording(captureSystemAudio: Bool) async throws {
         starts += 1
@@ -404,7 +420,8 @@ private final class FakeRecorder: CaptureRecorder {
             inputDeviceName: "Test",
             isBluetoothInput: false,
             wasPaddedForASR: false,
-            microphonePeak: microphonePeak
+            microphonePeak: microphonePeak,
+            microphoneSentOnlyZeros: microphoneSentOnlyZeros
         )
     }
 }

@@ -9,6 +9,7 @@ enum RecorderError: LocalizedError {
     case inputDeviceUnavailable(String)
     case captureSessionSetupFailed(String)
     case noAudioCaptured
+    case microphoneSilent
 
     var errorDescription: String? {
         switch self {
@@ -20,6 +21,7 @@ enum RecorderError: LocalizedError {
         case .inputDeviceUnavailable(let reason):    return reason
         case .captureSessionSetupFailed(let reason): return "Failed to configure microphone capture: \(reason)"
         case .noAudioCaptured:                       return "No audio was captured"
+        case .microphoneSilent:                      return "The microphone sent no sound. Relaunch Whale or check its microphone access."
         }
     }
 }

@@ -141,7 +141,13 @@ class AudioRecorder: NSObject, ObservableObject, AVCaptureAudioDataOutputSampleB
         isRecording = false
         print("AudioRecorder: recording stopped")
 
-        return try mixAndWriteWAV()
+        let result = try mixAndWriteWAV()
+        if result.microphoneSentOnlyZeros {
+            // Don't hold on to a session that only yields zeros: the next recording builds
+            // a fresh one, which recovers whenever the cause was a stale device.
+            teardownMicCapture()
+        }
+        return result
     }
 
     // MARK: - App-owned storage
@@ -678,7 +684,8 @@ class AudioRecorder: NSObject, ObservableObject, AVCaptureAudioDataOutputSampleB
             inputDeviceName: inputDeviceName,
             isBluetoothInput: inputDevice?.isBluetooth ?? false,
             wasPaddedForASR: prepared.wasPadded,
-            microphonePeak: AudioProcessing.speechPeak(of: mic)
+            microphonePeak: AudioProcessing.speechPeak(of: mic),
+            microphoneSentOnlyZeros: AudioProcessing.isDigitalSilence(mic)
         )
         currentInputDevice = nil
         return result

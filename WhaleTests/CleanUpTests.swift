@@ -104,6 +104,13 @@ final class CleanUpTests: XCTestCase {
         )
     }
 
+    func testDigitalSilenceIsOnlyExactZeros() {
+        XCTAssertTrue(AudioProcessing.isDigitalSilence([Float](repeating: 0, count: 16_000)))
+        // A quiet room still has a noise floor.
+        XCTAssertFalse(AudioProcessing.isDigitalSilence([Float](repeating: 0.0001, count: 16_000)))
+        XCTAssertFalse(AudioProcessing.isDigitalSilence([]))
+    }
+
     private func context(_ text: String, source: AudioSource) -> PipelineContext {
         let url = URL(fileURLWithPath: "/dev/null")
         return PipelineContext(

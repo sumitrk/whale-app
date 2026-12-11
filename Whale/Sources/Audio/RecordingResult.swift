@@ -10,4 +10,6 @@ struct RecordingResult: Sendable {
     let wasPaddedForASR: Bool
     /// `AudioProcessing.speechPeak` of the microphone audio.
     var microphonePeak: Float = 1
+    /// The microphone sent only exact zeros: see `AudioProcessing.isDigitalSilence`.
+    var microphoneSentOnlyZeros = false
 }
