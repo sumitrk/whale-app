@@ -6,6 +6,17 @@ import WhisperKit
 enum WhisperBuiltInConfiguration {
     static let modelRepo = "argmaxinc/whisperkit-coreml"
     static let modelVariant = "openai_whisper-large-v3_turbo"
+    static let hinglishRepo = "raghuramr14/whisperkit-hinglish-w8"
+    static let hinglishVariant = "Oriserve_Whisper-Hindi2Hinglish-Apex-w8"
+
+    /// Where a downloadable Whisper model comes from, or nil for one the user supplies.
+    static func download(for modelID: BuiltInModelID) -> (repo: String, variant: String)? {
+        switch modelID {
+        case .whisperLargeV3Turbo: (modelRepo, modelVariant)
+        case .whisperHinglish: (hinglishRepo, hinglishVariant)
+        default: nil
+        }
+    }
 
     /// Core ML compiles the model for this Mac the first time it loads, out of process and for
     /// minutes on the large checkpoints — the app itself sits idle at 0% CPU throughout. Left
@@ -68,13 +79,13 @@ actor WhisperTranscriptionBackend: BuiltInTranscriptionBackend {
         modelID: BuiltInModelID,
         progressHandler: ModelInstallProgressHandler?
     ) async throws {
-        guard case .whisperLargeV3Turbo = modelID else {
+        guard let source = WhisperBuiltInConfiguration.download(for: modelID) else {
             throw LocalTranscriptionError.unsupportedModel(modelID)
         }
 
         let modelFolder = try await WhisperKit.download(
-            variant: WhisperBuiltInConfiguration.modelVariant,
-            from: WhisperBuiltInConfiguration.modelRepo,
+            variant: source.variant,
+            from: source.repo,
             progressCallback: { progress in
                 progressHandler?(
                     ModelInstallProgress(
@@ -189,6 +200,8 @@ actor WhisperTranscriptionBackend: BuiltInTranscriptionBackend {
     ) async {
         // Whisper's non-multilingual checkpoints are the `.en` variants, which are English by
         // construction — there is no other single-language Whisper to confuse this with.
+        // The Hinglish checkpoint is multilingual underneath but only useful one way.
+        guard modelID != .whisperHinglish else { return }
         let capability: ModelLanguageCapability = whisperKit.modelVariant.isMultilingual
             ? .multilingual
             : .single(code: "en")
@@ -226,7 +239,10 @@ actor WhisperTranscriptionBackend: BuiltInTranscriptionBackend {
     }
 
     private func resolvedLanguageCode(for modelID: BuiltInModelID) async -> String? {
-        await MainActor.run {
+        // Hinglish comes out in English letters only under the English token; detection
+        // would hear Hindi and switch to Devanagari.
+        if modelID == .whisperHinglish { return "en" }
+        return await MainActor.run {
             ModelLanguageResolver.decodingLanguageCode(
                 for: modelID.descriptor,
                 detected: SettingsStore.shared.detectedLanguageCapability(for: modelID),
@@ -266,7 +282,7 @@ actor WhisperTranscriptionBackend: BuiltInTranscriptionBackend {
         modelURL: URL
     ) throws -> WhisperModelValidationResult {
         switch modelID {
-        case .whisperLargeV3Turbo:
+        case .whisperLargeV3Turbo, .whisperHinglish:
             return try validateModelFolder(at: modelURL, descriptor: modelID.descriptor)
         case .whisperLocalFolder:
             return try validateModelFolder(at: modelURL, descriptor: modelID.descriptor)
@@ -337,6 +353,15 @@ actor WhisperTranscriptionBackend: BuiltInTranscriptionBackend {
             return WhisperRuntimeConfiguration(
                 modelName: WhisperBuiltInConfiguration.modelVariant,
                 modelRepo: WhisperBuiltInConfiguration.modelRepo,
+                modelFolderPath: validation.modelFolder.path,
+                tokenizerFolder: validation.tokenizerFolder
+            )
+        case .whisperHinglish:
+            // The conversion ships without tokenizer files; WhisperKit fetches the
+            // large-v3 tokenizer it shares with the base model.
+            return WhisperRuntimeConfiguration(
+                modelName: WhisperBuiltInConfiguration.hinglishVariant,
+                modelRepo: WhisperBuiltInConfiguration.hinglishRepo,
                 modelFolderPath: validation.modelFolder.path,
                 tokenizerFolder: validation.tokenizerFolder
             )

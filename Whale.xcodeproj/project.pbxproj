@@ -102,6 +102,7 @@
 		AA0000000000000000000001 /* WhisperKit in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000072 /* WhisperKit */; };
 		AA0000000000000000000002 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000011 /* XCTest.framework */; };
 		AA0000000000000000000003 /* TranscriptionModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000013 /* TranscriptionModelTests.swift */; };
+		AB0000000000000000000001 /* HinglishTranscriptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000002 /* HinglishTranscriptionTests.swift */; };
 		C1A000000000000000000001 /* HotkeyManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A000000000000000000002 /* HotkeyManagerTests.swift */; };
 		AA0000000000000000000004 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = 1C91A4D72C0C4A0B9F20A111 /* FluidAudio */; };
 		B7A1C001D44E4C7287B43001 /* AppRuntimeInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A1C001D44E4C7287B43002 /* AppRuntimeInfo.swift */; };
@@ -257,6 +258,7 @@
 		AA0000000000000000000011 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = System/Library/Frameworks/XCTest.framework; sourceTree = SDKROOT; };
 		AA0000000000000000000012 /* WhaleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WhaleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000013 /* TranscriptionModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptionModelTests.swift; sourceTree = "<group>"; };
+		AB0000000000000000000002 /* HinglishTranscriptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HinglishTranscriptionTests.swift; sourceTree = "<group>"; };
 		C1A000000000000000000002 /* HotkeyManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManagerTests.swift; sourceTree = "<group>"; };
 		AIA000000000000000000102 /* AIActionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIActionModels.swift; sourceTree = "<group>"; };
 		AIA000000000000000000103 /* AIActionPromptBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIActionPromptBuilder.swift; sourceTree = "<group>"; };
@@ -527,6 +529,7 @@
 				48898940EC60817010CC7DB6 /* CleanUpTests.swift */,
 				PP0000000000000000000006 /* TextInsertionManagerTests.swift */,
 				AA0000000000000000000013 /* TranscriptionModelTests.swift */,
+				AB0000000000000000000002 /* HinglishTranscriptionTests.swift */,
 				PP0000000000000000000005 /* TranscriptionPipelineTests.swift */,
 				VAD000000000000000000003 /* VoiceActivityTests.swift */,
 			);
@@ -737,6 +740,7 @@
 				6C16FE45100423CFB8119538 /* CleanUpTests.swift in Sources */,
 				PP0000000000000000000016 /* TextInsertionManagerTests.swift in Sources */,
 				AA0000000000000000000003 /* TranscriptionModelTests.swift in Sources */,
+				AB0000000000000000000001 /* HinglishTranscriptionTests.swift in Sources */,
 				PP0000000000000000000015 /* TranscriptionPipelineTests.swift in Sources */,
 				VAD000000000000000000013 /* VoiceActivityTests.swift in Sources */,
 			);
