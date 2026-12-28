@@ -6,14 +6,14 @@
         <description>Most recent changes with links to updates.</description>
         <language>en</language>
         <item>
-            <title>Version 0.11.0</title>
-            <sparkle:version>55</sparkle:version>
-            <sparkle:shortVersionString>0.11.0</sparkle:shortVersionString>
-            <pubDate>Mon, 28 Dec 2026 10:29:07 +0000</pubDate>
+            <title>Version 0.11.1</title>
+            <sparkle:version>56</sparkle:version>
+            <sparkle:shortVersionString>0.11.1</sparkle:shortVersionString>
+            <pubDate>Mon, 28 Dec 2026 10:44:00 +0000</pubDate>
             <enclosure
-                url="https://github.com/sumitrk/whale-app/releases/download/v0.11.0/Whale.dmg"
-                sparkle:edSignature="0hxkAvFs87jL92L3QwM3sA2luMG8erCaX1wuDoQgJ3y9kev3VWDf4bpsvCTfL2ChkVJ6zRESffAzgJpoBewEAg=="
-                length="15058415"
+                url="https://github.com/sumitrk/whale-app/releases/download/v0.11.1/Whale.dmg"
+                sparkle:edSignature="rf67SicSikZjf7Ja3X25/nXqRN5cF0BS2jmFvmDb6OLQkKbwRZuEwziVpL/fUq6YW7hfWH5zl4AWegv4f8HeBw=="
+                length="15063659"
                 type="application/octet-stream"
             />
         </item>
