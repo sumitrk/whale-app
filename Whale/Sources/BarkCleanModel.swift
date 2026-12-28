@@ -117,7 +117,7 @@ struct BarkCleanParakeetRuntime: ParakeetModelRuntime {
         return try await FluidAudioParakeetRuntime.makeManager(models: models, modelDirectory: modelDirectory)
     }
 
-    private static func sha256(of file: URL) throws -> String {
+    static func sha256(of file: URL) throws -> String {
         let handle = try FileHandle(forReadingFrom: file)
         defer { try? handle.close() }
         var hasher = SHA256()
@@ -128,7 +128,7 @@ struct BarkCleanParakeetRuntime: ParakeetModelRuntime {
     }
 
     /// The system's bsdtar reads xz, so the archive needs nothing bundled to unpack.
-    private static func untar(_ archive: URL, into directory: URL) async throws {
+    static func untar(_ archive: URL, into directory: URL) async throws {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/tar")
         process.arguments = ["-xf", archive.path, "-C", directory.path]

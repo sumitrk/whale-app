@@ -6,14 +6,12 @@ import WhisperKit
 enum WhisperBuiltInConfiguration {
     static let modelRepo = "argmaxinc/whisperkit-coreml"
     static let modelVariant = "openai_whisper-large-v3_turbo"
-    static let hinglishRepo = "raghuramr14/whisperkit-hinglish-w8"
     static let hinglishVariant = "Oriserve_Whisper-Hindi2Hinglish-Apex-w8"
 
     /// Where a downloadable Whisper model comes from, or nil for one the user supplies.
     static func download(for modelID: BuiltInModelID) -> (repo: String, variant: String)? {
         switch modelID {
         case .whisperLargeV3Turbo: (modelRepo, modelVariant)
-        case .whisperHinglish: (hinglishRepo, hinglishVariant)
         default: nil
         }
     }
@@ -79,22 +77,26 @@ actor WhisperTranscriptionBackend: BuiltInTranscriptionBackend {
         modelID: BuiltInModelID,
         progressHandler: ModelInstallProgressHandler?
     ) async throws {
-        guard let source = WhisperBuiltInConfiguration.download(for: modelID) else {
+        let modelFolder: URL
+        if modelID == .whisperHinglish {
+            modelFolder = AppRuntimeInfo.current.whisperHinglishDirectoryURL
+            try await HinglishModelDownload.install(to: modelFolder, progressHandler: progressHandler)
+        } else if let source = WhisperBuiltInConfiguration.download(for: modelID) {
+            modelFolder = try await WhisperKit.download(
+                variant: source.variant,
+                from: source.repo,
+                progressCallback: { progress in
+                    progressHandler?(
+                        ModelInstallProgress(
+                            fractionCompleted: progress.fractionCompleted,
+                            phase: Self.phaseLabel(for: progress)
+                        )
+                    )
+                }
+            )
+        } else {
             throw LocalTranscriptionError.unsupportedModel(modelID)
         }
-
-        let modelFolder = try await WhisperKit.download(
-            variant: source.variant,
-            from: source.repo,
-            progressCallback: { progress in
-                progressHandler?(
-                    ModelInstallProgress(
-                        fractionCompleted: progress.fractionCompleted,
-                        phase: Self.phaseLabel(for: progress)
-                    )
-                )
-            }
-        )
 
         await persistModelPath(modelFolder.path, for: modelID)
         progressHandler?(ModelInstallProgress(fractionCompleted: nil, phase: WhisperBuiltInConfiguration.loadingPhase))
@@ -357,11 +359,10 @@ actor WhisperTranscriptionBackend: BuiltInTranscriptionBackend {
                 tokenizerFolder: validation.tokenizerFolder
             )
         case .whisperHinglish:
-            // The conversion ships without tokenizer files; WhisperKit fetches the
-            // large-v3 tokenizer it shares with the base model.
+            // Our archive carries the large-v3 tokenizer beside the model.
             return WhisperRuntimeConfiguration(
                 modelName: WhisperBuiltInConfiguration.hinglishVariant,
-                modelRepo: WhisperBuiltInConfiguration.hinglishRepo,
+                modelRepo: nil,
                 modelFolderPath: validation.modelFolder.path,
                 tokenizerFolder: validation.tokenizerFolder
             )

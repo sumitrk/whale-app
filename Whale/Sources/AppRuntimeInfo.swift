@@ -69,6 +69,10 @@ struct AppRuntimeInfo: Equatable, Sendable {
         modelsDirectoryURL.appendingPathComponent(BarkCleanModelCatalog.directoryName, isDirectory: true)
     }
 
+    var whisperHinglishDirectoryURL: URL {
+        modelsDirectoryURL.appendingPathComponent(HinglishModelDownload.directoryName, isDirectory: true)
+    }
+
     /// Must stay equal to FluidAudio's `Repo.parakeetV2.folderName`. `AsrModels` resolves
     /// every path as `<parent of what we pass>/<folderName>`, so a name that disagrees
     /// means we check, reset, and report on one directory while the model lives in another.

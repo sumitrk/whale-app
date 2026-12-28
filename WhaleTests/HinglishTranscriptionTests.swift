@@ -11,9 +11,8 @@ final class HinglishTranscriptionTests: XCTestCase {
             throw XCTSkip("Set WHALE_HINGLISH_TESTS=1 to download and run the Hinglish model")
         }
         let backend = TranscriptionBackends.shared[.whisperHinglish]
-        if try await !backend.isInstalled(modelID: .whisperHinglish) {
-            try await backend.install(modelID: .whisperHinglish, progressHandler: nil)
-        }
+        // Always a fresh install, so the download itself is under test.
+        try await backend.install(modelID: .whisperHinglish, progressHandler: nil)
 
         let wavURL = try Self.speak("कल का डेमो रेडी है क्या? हाँ, मैं शाम तक सबको भेज दूँगा।")
         let started = Date.now
