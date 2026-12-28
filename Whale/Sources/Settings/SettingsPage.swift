@@ -9,6 +9,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
     case vocabulary
     case replacements
     case aiActions
+    case insights
     case history
     case permissions
 
@@ -23,6 +24,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .vocabulary: "Vocabulary"
         case .replacements: "Replacements"
         case .aiActions: "AI Actions"
+        case .insights: "Insights"
         case .history: "History"
         case .permissions: "Permissions"
         }
@@ -37,6 +39,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .vocabulary: "character.book.closed.fill"
         case .replacements: "arrow.left.arrow.right"
         case .aiActions: "sparkles"
+        case .insights: "chart.bar.fill"
         case .history: "clock.arrow.circlepath"
         case .permissions: "lock.shield.fill"
         }
@@ -51,6 +54,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .vocabulary: .settingsYellow
         case .replacements: .settingsPink
         case .aiActions: .settingsPurple
+        case .insights: .settingsBlue
         case .history: .settingsOrange
         case .permissions: .settingsGreen
         }
@@ -66,14 +70,14 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         var title: String? {
             switch self {
             case .dictation: nil
-            case .data: "Privacy"
+            case .data: "Activity & privacy"
             }
         }
 
         var pages: [SettingsPage] {
             switch self {
             case .dictation: [.general, .shortcuts, .models, .cleanUp, .vocabulary, .replacements, .aiActions]
-            case .data: [.history, .permissions]
+            case .data: [.insights, .history, .permissions]
             }
         }
     }

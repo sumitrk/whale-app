@@ -7,7 +7,6 @@ struct HistoryView: View {
     @ObservedObject private var controller = HistoryController.shared
     @State private var query = ""
     @State private var entries: [HistoryEntry] = []
-    @State private var stats = DictationStats()
     @State private var expandedIDs: Set<UUID> = []
     @State private var showingClearConfirmation = false
     @State private var relativeTimeReference = Date()
@@ -27,7 +26,7 @@ struct HistoryView: View {
                 }
             } else {
                 // Laid out like the other Settings pages: the large title where theirs sits,
-                // then one column of rounded cards — the totals, then every entry, newest first.
+                // then one column of rounded cards, newest first.
                 VStack(alignment: .leading, spacing: 20) {
                     HistoryHeader(
                         query: $query,
@@ -65,10 +64,6 @@ struct HistoryView: View {
     private var entryList: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 8) {
-                if query.isEmpty, stats.dictationCount > 0 {
-                    HistoryStatsRow(stats: stats)
-                        .padding(.bottom, 12)
-                }
                 ForEach(entries) { entry in
                     HistoryEntryCard(
                         entry: entry,
@@ -112,10 +107,8 @@ struct HistoryView: View {
 
         do {
             let page = try await controller.entries(search: requestedQuery, limit: max(Self.pageSize, entries.count))
-            let totals = try await controller.dictationStats()
             guard !Task.isCancelled, requestedQuery == query, requestedRevision == controller.revision else { return }
             entries = page
-            stats = totals
             hasMoreEntries = page.count >= Self.pageSize
             expandedIDs.formIntersection(page.map(\.id))
             hasLoaded = true
@@ -218,59 +211,6 @@ private struct HistorySearchField: View {
         .padding(.horizontal, 12)
         .frame(height: 30)
         .background(Color.primary.opacity(0.06), in: .capsule)
-    }
-}
-
-/// How fast the user speaks and what that saves them, over every dictation.
-private struct HistoryStatsRow: View {
-    let stats: DictationStats
-
-    var body: some View {
-        HStack(spacing: 8) {
-            HistoryStatTile(
-                value: stats.wordsPerMinute.map { $0.formatted() } ?? "–",
-                label: "words per minute"
-            )
-            HistoryStatTile(value: Self.duration(stats.secondsSaved), label: "saved vs. typing")
-            HistoryStatTile(value: stats.words.formatted(), label: "words dictated")
-        }
-    }
-
-    /// "3.4h", "12m", "40s": short enough to read at a glance in a tile.
-    private static func duration(_ seconds: Double) -> String {
-        if seconds >= 3600 {
-            return (seconds / 3600).formatted(.number.precision(.fractionLength(0...1))) + "h"
-        }
-        if seconds >= 60 {
-            return Int((seconds / 60).rounded()).formatted() + "m"
-        }
-        return Int(seconds.rounded()).formatted() + "s"
-    }
-}
-
-private struct HistoryStatTile: View {
-    let value: String
-    let label: LocalizedStringKey
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(value)
-                .font(.system(size: 28, weight: .semibold, design: .rounded))
-                .monospacedDigit()
-                .contentTransition(.numericText())
-            Text(label)
-                .font(.callout)
-                .foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
-        .background(Color(nsColor: .controlBackgroundColor), in: .rect(cornerRadius: 18, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .strokeBorder(.separator.opacity(0.5))
-        }
-        .accessibilityElement(children: .combine)
     }
 }
 

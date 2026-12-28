@@ -41,6 +41,20 @@ final class HistoryControllerTests: XCTestCase {
         XCTAssertEqual(stored?.sourceAppName, "Notes")
     }
 
+    func testStatsCountOnlyFinishedDictationsPerDay() async throws {
+        for text in ["one two three", "four five"] {
+            let entry = try await history.begin(.dictation, sourceAppName: nil, sourceAppBundleID: nil)
+            await entry.finish(.succeeded, instruction: nil, result: text, error: nil, audioSeconds: 1)
+        }
+        let failed = try await history.begin(.dictation, sourceAppName: nil, sourceAppBundleID: nil)
+        await failed.finish(.failed, instruction: nil, result: "not counted", error: "Failed", audioSeconds: 1)
+
+        let stats = try await history.dictationStats()
+        XCTAssertEqual(stats.words, 5)
+        XCTAssertEqual(stats.wordsByDay.values.reduce(0, +), 5)
+        XCTAssertTrue(stats.wordsByDay.keys.allSatisfy { $0 == Calendar.current.startOfDay(for: $0) })
+    }
+
     func testOnlyTheFirstOutcomeCounts() async throws {
         let entry = try await history.begin(.aiAction, sourceAppName: nil, sourceAppBundleID: nil)
         await entry.finish(.cancelled, instruction: nil, result: nil, error: "Cancelled", audioSeconds: nil)

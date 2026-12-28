@@ -263,9 +263,12 @@ actor HistoryStore {
             """
         ) { statement in
             var stats = DictationStats()
+            let calendar = Calendar.current
             while sqlite3_step(statement) == SQLITE_ROW {
                 let words = DictationStats.wordCount(text(statement, 0) ?? "")
                 guard words > 0 else { continue }
+                let day = calendar.startOfDay(for: Date(timeIntervalSince1970: sqlite3_column_double(statement, 2)))
+                stats.wordsByDay[day, default: 0] += words
                 let seconds: Double
                 if sqlite3_column_type(statement, 1) != SQLITE_NULL {
                     seconds = sqlite3_column_double(statement, 1)
